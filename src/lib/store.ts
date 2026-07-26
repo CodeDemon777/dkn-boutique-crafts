@@ -156,18 +156,19 @@ const INITIAL_PRODUCTS: Product[] = [
       "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
     ],
-    description: "Handcrafted 18-rose satin bouquet with blush pink petals, organza wrap, and pearl accents. Designed to stay vibrant forever as a cherished keepsake.",
+    description:
+      "Handcrafted 18-rose satin bouquet with blush pink petals, organza wrap, and pearl accents. Designed to stay vibrant forever as a cherished keepsake.",
     features: [
       "100% Handmade with premium satin ribbon",
       "Includes personalized calligraphy card",
       "Never fades or wilts",
-      "Comes in a signature boutique gift box"
+      "Comes in a signature boutique gift box",
     ],
     options: {
       colors: ["Blush", "Ivory", "Rose Gold"],
-      sizes: ["Standard (12 Roses)", "Deluxe (18 Roses)", "Grand (24 Roses)"]
+      sizes: ["Standard (12 Roses)", "Deluxe (18 Roses)", "Grand (24 Roses)"],
     },
-    badge: "Best Seller"
+    badge: "Best Seller",
   },
   {
     id: "prod-2",
@@ -189,17 +190,14 @@ const INITIAL_PRODUCTS: Product[] = [
       "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=800&q=80",
     ],
-    description: "Delicate handcrafted hairband adorned with folded peach organza blooms and freshwater faux pearls. Comfortable fit for all-day celebrations.",
-    features: [
-      "Padded flexible headband",
-      "Anti-snag ribbon backing",
-      "Lightweight & elegant"
-    ],
+    description:
+      "Delicate handcrafted hairband adorned with folded peach organza blooms and freshwater faux pearls. Comfortable fit for all-day celebrations.",
+    features: ["Padded flexible headband", "Anti-snag ribbon backing", "Lightweight & elegant"],
     options: {
       colors: ["Peach", "Ivory", "Lavender"],
-      sizes: ["One Size"]
+      sizes: ["One Size"],
     },
-    badge: "New Arrival"
+    badge: "New Arrival",
   },
   {
     id: "prod-3",
@@ -221,17 +219,18 @@ const INITIAL_PRODUCTS: Product[] = [
       "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80",
     ],
-    description: "Luxurious bridal bouquet crafted with metallic gold ribbon leaves, ivory satin roses, and crystal stem brooches. The ultimate luxury bride accessory.",
+    description:
+      "Luxurious bridal bouquet crafted with metallic gold ribbon leaves, ivory satin roses, and crystal stem brooches. The ultimate luxury bride accessory.",
     features: [
       "Hand-rolled gold lace accents",
       "Crystal stem handles with velvet grip",
-      "Custom name ribbon tag included"
+      "Custom name ribbon tag included",
     ],
     options: {
       colors: ["Ivory & Gold", "Pure White", "Champagne Gold"],
-      sizes: ["Standard", "Grand Bridal"]
+      sizes: ["Standard", "Grand Bridal"],
     },
-    badge: "Limited Edition"
+    badge: "Limited Edition",
   },
   {
     id: "prod-4",
@@ -253,17 +252,18 @@ const INITIAL_PRODUCTS: Product[] = [
       "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1582293041079-7814c2f12063?auto=format&fit=crop&w=800&q=80",
     ],
-    description: "16 premium Ferrero Rocher & artisan dark chocolates hand-wrapped inside satin ribbon flowers. Complete with golden butterflies.",
+    description:
+      "16 premium Ferrero Rocher & artisan dark chocolates hand-wrapped inside satin ribbon flowers. Complete with golden butterflies.",
     features: [
       "Fresh gourmet chocolates with 6-month shelf life",
       "Reusable ribbon bouquet holder",
-      "Temperature-controlled insulated packaging"
+      "Temperature-controlled insulated packaging",
     ],
     options: {
       colors: ["Royal Gold", "Velvet Red", "Midnight Black"],
-      sizes: ["12 Chocolates", "16 Chocolates", "24 Chocolates"]
+      sizes: ["12 Chocolates", "16 Chocolates", "24 Chocolates"],
     },
-    badge: "Trending"
+    badge: "Trending",
   },
   {
     id: "prod-5",
@@ -285,17 +285,18 @@ const INITIAL_PRODUCTS: Product[] = [
       "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80",
     ],
-    description: "Curated gift box featuring a handmade floral resin coaster, custom ribbon keychain, lavender scented candle, and handwritten wax-sealed greeting card.",
+    description:
+      "Curated gift box featuring a handmade floral resin coaster, custom ribbon keychain, lavender scented candle, and handwritten wax-sealed greeting card.",
     features: [
       "Personalized resin initial keychain",
       "Hand-poured soy candle",
-      "Custom velvet keepsake box"
+      "Custom velvet keepsake box",
     ],
     options: {
       colors: ["Lavender", "Sage Green", "Dusty Pink"],
-      sizes: ["Standard Gift Box"]
+      sizes: ["Standard Gift Box"],
     },
-    badge: "New Arrival"
+    badge: "New Arrival",
   },
   {
     id: "prod-6",
@@ -317,17 +318,18 @@ const INITIAL_PRODUCTS: Product[] = [
       "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
     ],
-    description: "Crystal clear epoxy resin bookmark with real gold foil flakes and pressed baby breath blossoms. Matching alphabet keychain included.",
+    description:
+      "Crystal clear epoxy resin bookmark with real gold foil flakes and pressed baby breath blossoms. Matching alphabet keychain included.",
     features: [
       "Real preserved dried flowers",
       "Tarnish-free gold hardware",
-      "Personalized letter initial"
+      "Personalized letter initial",
     ],
     options: {
       colors: ["Gold & Blush", "Gold & Blue", "Emerald & Sage"],
-      sizes: ["Single Keychain", "Set with Bookmark"]
+      sizes: ["Single Keychain", "Set with Bookmark"],
     },
-    badge: "Popular"
+    badge: "Popular",
   },
   {
     id: "prod-7",
@@ -349,17 +351,18 @@ const INITIAL_PRODUCTS: Product[] = [
       "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80",
     ],
-    description: "Long tail double layer satin hair bow with strong alligator clip. Perfect for half-up hairstyles and celebratory attire.",
+    description:
+      "Long tail double layer satin hair bow with strong alligator clip. Perfect for half-up hairstyles and celebratory attire.",
     features: [
       "Premium French satin fabric",
       "Holds thick & fine hair securely",
-      "Crease-free design"
+      "Crease-free design",
     ],
     options: {
       colors: ["Gold", "Wine Red", "Emerald", "Blush Pink"],
-      sizes: ["Medium", "Large Statement"]
+      sizes: ["Medium", "Large Statement"],
     },
-    badge: "Best Seller"
+    badge: "Best Seller",
   },
   {
     id: "prod-8",
@@ -380,18 +383,19 @@ const INITIAL_PRODUCTS: Product[] = [
     images: [
       "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=80",
     ],
-    description: "Intricately laser-cut card with 3D satin ribbon flower pop-up inside and hand-gilded calligraphy lettering on 300 GSM textured cardstock.",
+    description:
+      "Intricately laser-cut card with 3D satin ribbon flower pop-up inside and hand-gilded calligraphy lettering on 300 GSM textured cardstock.",
     features: [
       "Handmade wax seal envelope included",
       "Free custom printed inner message",
-      "Archival quality paper"
+      "Archival quality paper",
     ],
     options: {
       colors: ["Blush Pink", "Sage Green", "Deep Navy"],
-      sizes: ["5x7 inches"]
+      sizes: ["5x7 inches"],
     },
-    badge: "Handcrafted"
-  }
+    badge: "Handcrafted",
+  },
 ];
 
 const INITIAL_COUPONS: Coupon[] = [
@@ -403,7 +407,7 @@ const INITIAL_COUPONS: Coupon[] = [
     maxDiscount: 500,
     isActive: true,
     usageCount: 142,
-    expiryDate: "2026-12-31"
+    expiryDate: "2026-12-31",
   },
   {
     code: "BOUTIQUE200",
@@ -412,7 +416,7 @@ const INITIAL_COUPONS: Coupon[] = [
     minSpend: 1500,
     isActive: true,
     usageCount: 89,
-    expiryDate: "2026-10-15"
+    expiryDate: "2026-10-15",
   },
   {
     code: "WELCOME15",
@@ -422,8 +426,8 @@ const INITIAL_COUPONS: Coupon[] = [
     maxDiscount: 750,
     isActive: true,
     usageCount: 230,
-    expiryDate: "2026-12-31"
-  }
+    expiryDate: "2026-12-31",
+  },
 ];
 
 const INITIAL_ADDRESSES: Address[] = [
@@ -435,7 +439,7 @@ const INITIAL_ADDRESSES: Address[] = [
     state: "Karnataka",
     pincode: "560001",
     phone: "+91 98765 43210",
-    isDefault: true
+    isDefault: true,
   },
   {
     id: "addr-2",
@@ -445,8 +449,8 @@ const INITIAL_ADDRESSES: Address[] = [
     state: "Karnataka",
     pincode: "560103",
     phone: "+91 98765 43210",
-    isDefault: false
-  }
+    isDefault: false,
+  },
 ];
 
 const INITIAL_ORDERS: Order[] = [
@@ -459,11 +463,12 @@ const INITIAL_ORDERS: Order[] = [
         name: "Blush Rose Satin Ribbon Bouquet",
         price: 1899,
         quantity: 1,
-        image: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80",
+        image:
+          "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80",
         selectedColor: "Blush",
         selectedSize: "Deluxe (18 Roses)",
-        personalization: "Happy 25th Birthday Ananya!"
-      }
+        personalization: "Happy 25th Birthday Ananya!",
+      },
     ],
     subtotal: 1899,
     giftWrap: true,
@@ -480,7 +485,7 @@ const INITIAL_ORDERS: Order[] = [
     shippingAddress: INITIAL_ADDRESSES[0],
     paymentMethod: "UPI (Google Pay)",
     customerName: "Ananya Roy",
-    customerEmail: "ananya@example.com"
+    customerEmail: "ananya@example.com",
   },
   {
     id: "ORD-8921",
@@ -491,17 +496,19 @@ const INITIAL_ORDERS: Order[] = [
         name: "Cocoa Bloom Gourmet Chocolate Bouquet",
         price: 1299,
         quantity: 1,
-        image: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80",
-        selectedColor: "Royal Gold"
+        image:
+          "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80",
+        selectedColor: "Royal Gold",
       },
       {
         productId: "prod-7",
         name: "Golden Elegance Satin Hair Bow Clip",
         price: 399,
         quantity: 1,
-        image: "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=800&q=80",
-        selectedColor: "Gold"
-      }
+        image:
+          "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=800&q=80",
+        selectedColor: "Gold",
+      },
     ],
     subtotal: 1698,
     giftWrap: false,
@@ -516,8 +523,8 @@ const INITIAL_ORDERS: Order[] = [
     shippingAddress: INITIAL_ADDRESSES[0],
     paymentMethod: "Credit Card",
     customerName: "Ananya Roy",
-    customerEmail: "ananya@example.com"
-  }
+    customerEmail: "ananya@example.com",
+  },
 ];
 
 const INITIAL_CUSTOM_ORDERS: CustomOrder[] = [
@@ -528,8 +535,9 @@ const INITIAL_CUSTOM_ORDERS: CustomOrder[] = [
     status: "In Crafting",
     estimatedPrice: 4800,
     ribbonColor: "Champagne Gold & Dusty Rose",
-    notes: "Bride requested 20 champagne roses for bride bouquet + 3 groom boutonnieres with pearl pins."
-  }
+    notes:
+      "Bride requested 20 champagne roses for bride bouquet + 3 groom boutonnieres with pearl pins.",
+  },
 ];
 
 const INITIAL_REVIEWS: Review[] = [
@@ -540,8 +548,9 @@ const INITIAL_REVIEWS: Review[] = [
     rating: 5,
     date: "2026-07-18",
     title: "Breathtaking quality!",
-    comment: "The ribbon flowers look even better in person than in pictures! Packaging was extremely secure and elegant.",
-    verified: true
+    comment:
+      "The ribbon flowers look even better in person than in pictures! Packaging was extremely secure and elegant.",
+    verified: true,
   },
   {
     id: "rev-2",
@@ -550,9 +559,10 @@ const INITIAL_REVIEWS: Review[] = [
     rating: 5,
     date: "2026-07-10",
     title: "Best wedding keepsake ever",
-    comment: "I kept my bridal bouquet in my living room glass cabinet and it looks brand new. Everyone asks where I got it!",
-    verified: true
-  }
+    comment:
+      "I kept my bridal bouquet in my living room glass cabinet and it looks brand new. Everyone asks where I got it!",
+    verified: true,
+  },
 ];
 
 class StoreManager {
@@ -594,7 +604,9 @@ class StoreManager {
       this.reviews = r ? JSON.parse(r) : INITIAL_REVIEWS;
 
       const u = localStorage.getItem("bb_user");
-      this.user = u ? JSON.parse(u) : { id: "u-guest", name: "Guest User", email: "", role: "customer", isLoggedIn: false };
+      this.user = u
+        ? JSON.parse(u)
+        : { id: "u-guest", name: "Guest User", email: "", role: "customer", isLoggedIn: false };
     } else {
       this.products = INITIAL_PRODUCTS;
       this.coupons = INITIAL_COUPONS;
@@ -604,7 +616,13 @@ class StoreManager {
       this.customOrders = INITIAL_CUSTOM_ORDERS;
       this.wishlist = ["prod-1", "prod-3"];
       this.reviews = INITIAL_REVIEWS;
-      this.user = { id: "u-guest", name: "Guest User", email: "", role: "customer", isLoggedIn: false };
+      this.user = {
+        id: "u-guest",
+        name: "Guest User",
+        email: "",
+        role: "customer",
+        isLoggedIn: false,
+      };
     }
   }
 
@@ -634,18 +652,36 @@ class StoreManager {
   }
 
   // Getters
-  public getProducts() { return this.products; }
-  public getProduct(id: string) { return this.products.find((p) => p.id === id); }
-  public getCoupons() { return this.coupons; }
-  public getCart() { return this.cart; }
-  public getAddresses() { return this.addresses; }
-  public getOrders() { return this.orders; }
-  public getCustomOrders() { return this.customOrders; }
-  public getWishlist() { return this.wishlist; }
+  public getProducts() {
+    return this.products;
+  }
+  public getProduct(id: string) {
+    return this.products.find((p) => p.id === id);
+  }
+  public getCoupons() {
+    return this.coupons;
+  }
+  public getCart() {
+    return this.cart;
+  }
+  public getAddresses() {
+    return this.addresses;
+  }
+  public getOrders() {
+    return this.orders;
+  }
+  public getCustomOrders() {
+    return this.customOrders;
+  }
+  public getWishlist() {
+    return this.wishlist;
+  }
   public getReviews(productId?: string) {
     return productId ? this.reviews.filter((r) => r.productId === productId) : this.reviews;
   }
-  public getUser() { return this.user; }
+  public getUser() {
+    return this.user;
+  }
 
   // User Auth
   public setUserRole(role: "customer" | "admin") {
@@ -660,7 +696,13 @@ class StoreManager {
   }
 
   public logoutUser() {
-    this.user = { id: "u-guest", name: "Guest User", email: "", role: "customer", isLoggedIn: false };
+    this.user = {
+      id: "u-guest",
+      name: "Guest User",
+      email: "",
+      role: "customer",
+      isLoggedIn: false,
+    };
     this.save();
   }
 
@@ -699,7 +741,7 @@ class StoreManager {
         c.product.id === item.product.id &&
         c.selectedColor === item.selectedColor &&
         c.selectedSize === item.selectedSize &&
-        c.personalization === item.personalization
+        c.personalization === item.personalization,
     );
 
     if (existingIndex > -1) {
@@ -760,7 +802,7 @@ class StoreManager {
       ...orderData,
       id: "ORD-" + Math.floor(1000 + Math.random() * 9000),
       date: new Date().toISOString().split("T")[0],
-      trackingNumber: "BB-TRK-" + Math.floor(1000000 + Math.random() * 9000000)
+      trackingNumber: "BB-TRK-" + Math.floor(1000000 + Math.random() * 9000000),
     };
 
     // Update stock levels
@@ -799,13 +841,15 @@ class StoreManager {
     const newRev: Review = {
       ...review,
       id: "rev-" + Date.now(),
-      date: new Date().toISOString().split("T")[0]
+      date: new Date().toISOString().split("T")[0],
     };
     this.reviews.unshift(newRev);
 
     // recalculate rating for product
     const prodReviews = this.reviews.filter((r) => r.productId === review.productId);
-    const avgRating = Number((prodReviews.reduce((sum, r) => sum + r.rating, 0) / prodReviews.length).toFixed(1));
+    const avgRating = Number(
+      (prodReviews.reduce((sum, r) => sum + r.rating, 0) / prodReviews.length).toFixed(1),
+    );
     this.updateProduct(review.productId, { rating: avgRating, reviewsCount: prodReviews.length });
 
     this.save();
@@ -831,6 +875,6 @@ export function useStore() {
     wishlist: store.getWishlist(),
     reviews: store.getReviews(),
     user: store.getUser(),
-    store
+    store,
   };
 }

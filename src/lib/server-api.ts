@@ -7,7 +7,7 @@ export const getHealthServerFn = createServerFn().handler(async () => {
     service: "DKN Full-Stack Engine",
     environment: "production",
     timestamp: new Date().toISOString(),
-    version: "2.5.0"
+    version: "2.5.0",
   };
 });
 
@@ -36,7 +36,7 @@ export const authenticateUserServerFn = createServerFn()
       email: data.email || (isAdmin ? "admin@dkn.com" : "customer@dkn.com"),
       role,
       isLoggedIn: true,
-      token: "dkn_server_jwt_" + Math.floor(Math.random() * 1000000)
+      token: "dkn_server_jwt_" + Math.floor(Math.random() * 1000000),
     };
 
     store.loginUser(userProfile.email, userProfile.name);

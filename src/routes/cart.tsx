@@ -18,7 +18,7 @@ import {
   ArrowLeft,
   Sparkles,
   ShieldCheck,
-  X
+  X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,10 +33,14 @@ export const Route = createFileRoute("/cart")({
   head: () => ({
     meta: [
       { title: "Cart & Checkout — DKN" },
-      { name: "description", content: "Review your DKN handcrafted items, select gift wrapping, apply coupons and complete secure checkout." }
-    ]
+      {
+        name: "description",
+        content:
+          "Review your DKN handcrafted items, select gift wrapping, apply coupons and complete secure checkout.",
+      },
+    ],
   }),
-  component: CartPage
+  component: CartPage,
 });
 
 function CartPage() {
@@ -51,7 +55,9 @@ function CartPage() {
 
   // Coupon State
   const [couponCodeInput, setCouponCodeInput] = useState("");
-  const [appliedCoupon, setAppliedCoupon] = useState<{ code: string; discount: number } | null>(null);
+  const [appliedCoupon, setAppliedCoupon] = useState<{ code: string; discount: number } | null>(
+    null,
+  );
 
   // Checkout & Confirmation State
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
@@ -125,7 +131,7 @@ function CartPage() {
         image: c.product.images[0],
         selectedColor: c.selectedColor,
         selectedSize: c.selectedSize,
-        personalization: c.personalization
+        personalization: c.personalization,
       })),
       subtotal,
       giftWrap,
@@ -141,13 +147,13 @@ function CartPage() {
       shippingAddress: chosenAddress,
       paymentMethod,
       customerName: user.name,
-      customerEmail: user.email
+      customerEmail: user.email,
     });
 
     setPlacedOrder(newOrder);
     setIsCheckoutOpen(false);
     toast.success("Order Placed Successfully!", {
-      description: `Order ID: ${newOrder.id}`
+      description: `Order ID: ${newOrder.id}`,
     });
   };
 
@@ -164,12 +170,18 @@ function CartPage() {
           </div>
 
           <div>
-            <Badge variant="outline" className="text-xs border-emerald-500/40 text-emerald-600 mb-2">
+            <Badge
+              variant="outline"
+              className="text-xs border-emerald-500/40 text-emerald-600 mb-2"
+            >
               Order Confirmed & Placed
             </Badge>
-            <h1 className="text-2xl sm:text-3xl font-display font-bold text-foreground">Thank You for Your Order!</h1>
+            <h1 className="text-2xl sm:text-3xl font-display font-bold text-foreground">
+              Thank You for Your Order!
+            </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-              Order <strong className="text-foreground">{placedOrder.id}</strong> has been received by DKN artisans.
+              Order <strong className="text-foreground">{placedOrder.id}</strong> has been received
+              by DKN artisans.
             </p>
           </div>
 
@@ -180,7 +192,9 @@ function CartPage() {
             </div>
             <div className="flex justify-between">
               <span className="text-muted-foreground">Estimated Delivery Date:</span>
-              <strong className="text-foreground">{placedOrder.deliveryDate || "3-5 Business Days"}</strong>
+              <strong className="text-foreground">
+                {placedOrder.deliveryDate || "3-5 Business Days"}
+              </strong>
             </div>
             <div className="flex justify-between">
               <span className="text-muted-foreground">Payment Method:</span>
@@ -193,7 +207,11 @@ function CartPage() {
           </div>
 
           <div className="flex flex-col sm:flex-row justify-center gap-3">
-            <Button onClick={() => setIsInvoiceOpen(true)} variant="outline" className="w-full sm:w-auto gap-2 text-xs font-semibold">
+            <Button
+              onClick={() => setIsInvoiceOpen(true)}
+              variant="outline"
+              className="w-full sm:w-auto gap-2 text-xs font-semibold"
+            >
               <Printer className="h-4 w-4 text-primary" /> View & Print DKN Invoice PDF
             </Button>
             <Link to="/account">
@@ -205,7 +223,12 @@ function CartPage() {
         </div>
 
         {/* Invoice PDF Modal */}
-        <InvoicePdfModal order={placedOrder} isOpen={isInvoiceOpen} onClose={() => setIsInvoiceOpen(false)} onPrint={handlePrintInvoice} />
+        <InvoicePdfModal
+          order={placedOrder}
+          isOpen={isInvoiceOpen}
+          onClose={() => setIsInvoiceOpen(false)}
+          onPrint={handlePrintInvoice}
+        />
       </div>
     );
   }
@@ -215,10 +238,17 @@ function CartPage() {
       <div className="border-b border-border py-6 sm:py-8 px-4 bg-gradient-boutique">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-display font-bold text-foreground">DKN Shopping Cart</h1>
-            <p className="text-xs text-muted-foreground">Review your handmade items, gift options & discount vouchers</p>
+            <h1 className="text-2xl sm:text-3xl font-display font-bold text-foreground">
+              DKN Shopping Cart
+            </h1>
+            <p className="text-xs text-muted-foreground">
+              Review your handmade items, gift options & discount vouchers
+            </p>
           </div>
-          <Link to="/shop" className="text-xs font-medium text-primary hover:underline flex items-center gap-1">
+          <Link
+            to="/shop"
+            className="text-xs font-medium text-primary hover:underline flex items-center gap-1"
+          >
             <ArrowLeft className="h-3.5 w-3.5" /> Continue Shopping
           </Link>
         </div>
@@ -233,9 +263,7 @@ function CartPage() {
               You haven't added any handcrafted DKN bouquets, ribbon hair clips, or hampers yet.
             </p>
             <Link to="/shop">
-              <Button className="gap-2 text-xs font-semibold">
-                Explore Shop Collection
-              </Button>
+              <Button className="gap-2 text-xs font-semibold">Explore Shop Collection</Button>
             </Link>
           </div>
         ) : (
@@ -256,15 +284,23 @@ function CartPage() {
                         className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover bg-muted shrink-0"
                       />
                       <div className="space-y-1 flex-1">
-                        <Link to="/product/$productId" params={{ productId: item.product.id }} className="font-semibold text-foreground text-xs sm:text-sm hover:text-primary line-clamp-1">
+                        <Link
+                          to="/product/$productId"
+                          params={{ productId: item.product.id }}
+                          className="font-semibold text-foreground text-xs sm:text-sm hover:text-primary line-clamp-1"
+                        >
                           {item.product.name}
                         </Link>
                         <div className="flex flex-wrap gap-1.5 text-[11px] text-muted-foreground">
                           {item.selectedColor && (
-                            <span className="bg-muted px-2 py-0.5 rounded-md">Color: {item.selectedColor}</span>
+                            <span className="bg-muted px-2 py-0.5 rounded-md">
+                              Color: {item.selectedColor}
+                            </span>
                           )}
                           {item.selectedSize && (
-                            <span className="bg-muted px-2 py-0.5 rounded-md">Size: {item.selectedSize}</span>
+                            <span className="bg-muted px-2 py-0.5 rounded-md">
+                              Size: {item.selectedSize}
+                            </span>
                           )}
                         </div>
                         {item.personalization && (
@@ -272,7 +308,9 @@ function CartPage() {
                             Tag: "{item.personalization}"
                           </p>
                         )}
-                        <p className="font-bold text-foreground text-xs sm:hidden">₹{item.product.price * item.quantity}</p>
+                        <p className="font-bold text-foreground text-xs sm:hidden">
+                          ₹{item.product.price * item.quantity}
+                        </p>
                       </div>
                     </div>
 
@@ -315,7 +353,9 @@ function CartPage() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-border">
                   <div className="flex items-center gap-2">
                     <Gift className="h-5 w-5 text-primary shrink-0" />
-                    <h3 className="font-semibold text-foreground text-xs sm:text-sm">DKN Gift Wrapping & Event Date</h3>
+                    <h3 className="font-semibold text-foreground text-xs sm:text-sm">
+                      DKN Gift Wrapping & Event Date
+                    </h3>
                   </div>
                   <label className="flex items-center gap-2 cursor-pointer">
                     <input
@@ -324,21 +364,27 @@ function CartPage() {
                       onChange={(e) => setGiftWrap(e.target.checked)}
                       className="rounded text-primary focus:ring-primary h-4 w-4"
                     />
-                    <span className="text-xs font-semibold text-foreground">Add Gift Wrap (+ ₹99)</span>
+                    <span className="text-xs font-semibold text-foreground">
+                      Add Gift Wrap (+ ₹99)
+                    </span>
                   </label>
                 </div>
 
                 {giftWrap && (
                   <div className="space-y-3 pt-2 text-xs animate-fade-up">
                     <div>
-                      <label className="font-medium text-foreground block mb-1">Ribbon Accent Wrap:</label>
+                      <label className="font-medium text-foreground block mb-1">
+                        Ribbon Accent Wrap:
+                      </label>
                       <div className="flex flex-wrap gap-2">
                         {["Rose Gold Satin", "Velvet Red", "Ivory Pearl"].map((rib) => (
                           <button
                             key={rib}
                             onClick={() => setGiftWrapRibbon(rib)}
                             className={`px-3 py-1.5 rounded-lg border font-medium ${
-                              giftWrapRibbon === rib ? "bg-primary text-primary-foreground border-primary" : "bg-background border-border"
+                              giftWrapRibbon === rib
+                                ? "bg-primary text-primary-foreground border-primary"
+                                : "bg-background border-border"
                             }`}
                           >
                             {rib}
@@ -348,7 +394,9 @@ function CartPage() {
                     </div>
 
                     <div>
-                      <label className="font-medium text-foreground block mb-1">Printed Greeting Card Message:</label>
+                      <label className="font-medium text-foreground block mb-1">
+                        Printed Greeting Card Message:
+                      </label>
                       <Textarea
                         placeholder="Write message to be printed inside wax-sealed gift envelope..."
                         value={giftCardMessage}
@@ -391,7 +439,10 @@ function CartPage() {
                       <span className="font-bold text-emerald-700">{appliedCoupon.code}</span>
                       <span className="text-emerald-600">(-₹{appliedCoupon.discount})</span>
                     </div>
-                    <X className="h-4 w-4 text-emerald-600 cursor-pointer hover:opacity-80" onClick={handleRemoveCoupon} />
+                    <X
+                      className="h-4 w-4 text-emerald-600 cursor-pointer hover:opacity-80"
+                      onClick={handleRemoveCoupon}
+                    />
                   </div>
                 ) : (
                   <form onSubmit={handleApplyCoupon} className="flex gap-2">
@@ -401,17 +452,27 @@ function CartPage() {
                       onChange={(e) => setCouponCodeInput(e.target.value)}
                       className="h-9 text-xs uppercase"
                     />
-                    <Button type="submit" size="sm" variant="outline" className="h-9 px-3 text-xs font-semibold shrink-0">
+                    <Button
+                      type="submit"
+                      size="sm"
+                      variant="outline"
+                      className="h-9 px-3 text-xs font-semibold shrink-0"
+                    >
                       Apply
                     </Button>
                   </form>
                 )}
-                <p className="text-[11px] text-muted-foreground">Try code <strong className="text-primary">BLOOM10</strong> or <strong className="text-primary">BOUTIQUE200</strong></p>
+                <p className="text-[11px] text-muted-foreground">
+                  Try code <strong className="text-primary">BLOOM10</strong> or{" "}
+                  <strong className="text-primary">BOUTIQUE200</strong>
+                </p>
               </div>
 
               {/* Price Summary Breakdown */}
               <div className="p-5 sm:p-6 rounded-2xl glass-card border border-border space-y-4 shadow-soft">
-                <h3 className="font-semibold text-foreground text-base border-b border-border pb-3">Order Summary</h3>
+                <h3 className="font-semibold text-foreground text-base border-b border-border pb-3">
+                  Order Summary
+                </h3>
 
                 <div className="space-y-2 text-xs">
                   <div className="flex justify-between text-muted-foreground">
@@ -428,7 +489,9 @@ function CartPage() {
 
                   <div className="flex justify-between text-muted-foreground">
                     <span>Standard Express Shipping</span>
-                    <span className="font-medium text-foreground">{shippingFee === 0 ? "FREE" : `+₹${shippingFee}`}</span>
+                    <span className="font-medium text-foreground">
+                      {shippingFee === 0 ? "FREE" : `+₹${shippingFee}`}
+                    </span>
                   </div>
 
                   {appliedCoupon && (
@@ -449,7 +512,10 @@ function CartPage() {
                   </div>
                 </div>
 
-                <Button onClick={() => setIsCheckoutOpen(true)} className="w-full h-12 font-bold text-sm shadow-boutique">
+                <Button
+                  onClick={() => setIsCheckoutOpen(true)}
+                  className="w-full h-12 font-bold text-sm shadow-boutique"
+                >
                   Proceed to Checkout
                 </Button>
               </div>
@@ -462,7 +528,9 @@ function CartPage() {
       <Dialog open={isCheckoutOpen} onOpenChange={setIsCheckoutOpen}>
         <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-lg font-display font-bold">Secure DKN Checkout</DialogTitle>
+            <DialogTitle className="text-lg font-display font-bold">
+              Secure DKN Checkout
+            </DialogTitle>
           </DialogHeader>
 
           <div className="space-y-5 my-2">
@@ -471,16 +539,32 @@ function CartPage() {
               <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                 <MapPin className="h-4 w-4 text-primary shrink-0" /> Delivery Address
               </label>
-              <RadioGroup value={selectedAddressId} onValueChange={setSelectedAddressId} className="space-y-2">
+              <RadioGroup
+                value={selectedAddressId}
+                onValueChange={setSelectedAddressId}
+                className="space-y-2"
+              >
                 {addresses.map((addr) => (
-                  <div key={addr.id} className="flex items-start space-x-3 p-3 rounded-xl border border-border bg-card">
+                  <div
+                    key={addr.id}
+                    className="flex items-start space-x-3 p-3 rounded-xl border border-border bg-card"
+                  >
                     <RadioGroupItem value={addr.id} id={addr.id} className="mt-0.5" />
-                    <Label htmlFor={addr.id} className="text-xs leading-normal cursor-pointer flex-1">
+                    <Label
+                      htmlFor={addr.id}
+                      className="text-xs leading-normal cursor-pointer flex-1"
+                    >
                       <div className="flex justify-between">
                         <strong className="text-foreground">{addr.name}</strong>
-                        {addr.isDefault && <Badge variant="outline" className="text-[10px]">Default</Badge>}
+                        {addr.isDefault && (
+                          <Badge variant="outline" className="text-[10px]">
+                            Default
+                          </Badge>
+                        )}
                       </div>
-                      <p className="text-muted-foreground mt-0.5">{addr.street}, {addr.city}, {addr.state} - {addr.pincode}</p>
+                      <p className="text-muted-foreground mt-0.5">
+                        {addr.street}, {addr.city}, {addr.state} - {addr.pincode}
+                      </p>
                       <p className="text-muted-foreground font-mono mt-0.5">{addr.phone}</p>
                     </Label>
                   </div>
@@ -493,11 +577,26 @@ function CartPage() {
               <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                 <CreditCard className="h-4 w-4 text-primary shrink-0" /> Payment Method
               </label>
-              <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod} className="space-y-2">
-                {["UPI (Google Pay / PhonePe)", "Credit / Debit Card", "NetBanking", "Cash on Delivery"].map((pm) => (
-                  <div key={pm} className="flex items-center space-x-3 p-2.5 rounded-xl border border-border bg-card">
+              <RadioGroup
+                value={paymentMethod}
+                onValueChange={setPaymentMethod}
+                className="space-y-2"
+              >
+                {[
+                  "UPI (Google Pay / PhonePe)",
+                  "Credit / Debit Card",
+                  "NetBanking",
+                  "Cash on Delivery",
+                ].map((pm) => (
+                  <div
+                    key={pm}
+                    className="flex items-center space-x-3 p-2.5 rounded-xl border border-border bg-card"
+                  >
                     <RadioGroupItem value={pm} id={pm} />
-                    <Label htmlFor={pm} className="text-xs font-medium text-foreground cursor-pointer flex-1">
+                    <Label
+                      htmlFor={pm}
+                      className="text-xs font-medium text-foreground cursor-pointer flex-1"
+                    >
                       {pm}
                     </Label>
                   </div>
@@ -510,10 +609,15 @@ function CartPage() {
                 <span>Final Payable Amount:</span>
                 <span className="text-primary font-bold">₹{total}</span>
               </div>
-              <p className="text-[10px] text-muted-foreground">Preferred Delivery Date: {deliveryDate}</p>
+              <p className="text-[10px] text-muted-foreground">
+                Preferred Delivery Date: {deliveryDate}
+              </p>
             </div>
 
-            <Button onClick={handlePlaceOrder} className="w-full h-11 text-sm font-bold shadow-boutique">
+            <Button
+              onClick={handlePlaceOrder}
+              className="w-full h-11 text-sm font-bold shadow-boutique"
+            >
               Confirm & Place Order
             </Button>
           </div>
@@ -523,8 +627,20 @@ function CartPage() {
   );
 }
 
-{/* Printable Invoice PDF Component */}
-function InvoicePdfModal({ order, isOpen, onClose, onPrint }: { order: Order; isOpen: boolean; onClose: () => void; onPrint: () => void }) {
+{
+  /* Printable Invoice PDF Component */
+}
+function InvoicePdfModal({
+  order,
+  isOpen,
+  onClose,
+  onPrint,
+}: {
+  order: Order;
+  isOpen: boolean;
+  onClose: () => void;
+  onPrint: () => void;
+}) {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-2xl overflow-y-auto max-h-[90vh] p-4 sm:p-6 bg-white text-slate-900 font-sans print:p-0">
@@ -551,17 +667,31 @@ function InvoicePdfModal({ order, isOpen, onClose, onPrint }: { order: Order; is
           {/* Customer & Address Details */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs border-b border-slate-200 pb-4">
             <div>
-              <p className="font-bold text-slate-700 uppercase tracking-wider mb-1">Billed & Shipped To:</p>
+              <p className="font-bold text-slate-700 uppercase tracking-wider mb-1">
+                Billed & Shipped To:
+              </p>
               <p className="font-semibold text-slate-900">{order.shippingAddress.name}</p>
               <p className="text-slate-600">{order.shippingAddress.street}</p>
-              <p className="text-slate-600">{order.shippingAddress.city}, {order.shippingAddress.state} - {order.shippingAddress.pincode}</p>
+              <p className="text-slate-600">
+                {order.shippingAddress.city}, {order.shippingAddress.state} -{" "}
+                {order.shippingAddress.pincode}
+              </p>
               <p className="text-slate-600">Phone: {order.shippingAddress.phone}</p>
             </div>
             <div>
-              <p className="font-bold text-slate-700 uppercase tracking-wider mb-1">Order Details:</p>
-              <p className="text-slate-600"><strong className="text-slate-800">Tracking #:</strong> {order.trackingNumber}</p>
-              <p className="text-slate-600"><strong className="text-slate-800">Delivery Date:</strong> {order.deliveryDate || "Standard"}</p>
-              <p className="text-slate-600"><strong className="text-slate-800">Payment Method:</strong> {order.paymentMethod}</p>
+              <p className="font-bold text-slate-700 uppercase tracking-wider mb-1">
+                Order Details:
+              </p>
+              <p className="text-slate-600">
+                <strong className="text-slate-800">Tracking #:</strong> {order.trackingNumber}
+              </p>
+              <p className="text-slate-600">
+                <strong className="text-slate-800">Delivery Date:</strong>{" "}
+                {order.deliveryDate || "Standard"}
+              </p>
+              <p className="text-slate-600">
+                <strong className="text-slate-800">Payment Method:</strong> {order.paymentMethod}
+              </p>
             </div>
           </div>
 
@@ -581,10 +711,14 @@ function InvoicePdfModal({ order, isOpen, onClose, onPrint }: { order: Order; is
                 {order.items.map((item, idx) => (
                   <tr key={idx} className="border-b border-slate-200">
                     <td className="py-2 px-3 font-medium text-slate-900">{item.name}</td>
-                    <td className="py-2 px-3 text-slate-600">{item.selectedColor || "-"} / {item.selectedSize || "-"}</td>
+                    <td className="py-2 px-3 text-slate-600">
+                      {item.selectedColor || "-"} / {item.selectedSize || "-"}
+                    </td>
                     <td className="py-2 px-3 text-center text-slate-800">{item.quantity}</td>
                     <td className="py-2 px-3 text-right text-slate-800">₹{item.price}</td>
-                    <td className="py-2 px-3 text-right font-semibold text-slate-900">₹{item.price * item.quantity}</td>
+                    <td className="py-2 px-3 text-right font-semibold text-slate-900">
+                      ₹{item.price * item.quantity}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -635,7 +769,11 @@ function InvoicePdfModal({ order, isOpen, onClose, onPrint }: { order: Order; is
           <Button variant="outline" size="sm" onClick={onClose}>
             Close
           </Button>
-          <Button size="sm" onClick={onPrint} className="gap-2 bg-rose-600 hover:bg-rose-700 text-white">
+          <Button
+            size="sm"
+            onClick={onPrint}
+            className="gap-2 bg-rose-600 hover:bg-rose-700 text-white"
+          >
             <Printer className="h-4 w-4" /> Print / Save as PDF
           </Button>
         </div>

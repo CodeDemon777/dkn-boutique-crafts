@@ -23,13 +23,19 @@ import {
   Sparkles,
   KeyRound,
   UserPlus,
-  ArrowRight
+  ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
 
@@ -94,7 +100,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" },
+      {
+        name: "viewport",
+        content: "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no",
+      },
       { title: "DKN — Handmade Boutique Crafts, Bouquets & Gifts" },
       {
         name: "description",
@@ -158,7 +167,9 @@ function GlobalHeader() {
   const handleAdminQuickLogin = async () => {
     try {
       setIsLoadingAuth(true);
-      const res = await authenticateUserServerFn({ data: { email: "admin@dkn.com", password: "admin123", name: "DKN Admin" } });
+      const res = await authenticateUserServerFn({
+        data: { email: "admin@dkn.com", password: "admin123", name: "DKN Admin" },
+      });
       if (res?.success) {
         store.loginUser(res.user.email, res.user.name);
         store.setUserRole("admin");
@@ -180,7 +191,9 @@ function GlobalHeader() {
   const handleCustomerQuickLogin = async () => {
     try {
       setIsLoadingAuth(true);
-      const res = await authenticateUserServerFn({ data: { email: "customer@dkn.com", password: "customer123", name: "Ananya Roy" } });
+      const res = await authenticateUserServerFn({
+        data: { email: "customer@dkn.com", password: "customer123", name: "Ananya Roy" },
+      });
       if (res?.success) {
         store.loginUser(res.user.email, res.user.name);
         store.setUserRole("customer");
@@ -203,7 +216,9 @@ function GlobalHeader() {
     e.preventDefault();
     try {
       setIsLoadingAuth(true);
-      const res = await authenticateUserServerFn({ data: { email: emailInput, password: passwordInput, name: nameInput } });
+      const res = await authenticateUserServerFn({
+        data: { email: emailInput, password: passwordInput, name: nameInput },
+      });
 
       if (res?.success) {
         store.loginUser(res.user.email, res.user.name);
@@ -274,19 +289,31 @@ function GlobalHeader() {
         {/* Center Column: Perfectly Centered Navigation Links (Home, Shop, Orders, and Admin Panel if logged in as Admin) */}
         <div className="hidden md:col-span-4 md:flex items-center justify-center">
           <nav className="flex items-center gap-8 text-xs lg:text-sm font-medium text-foreground/80">
-            <Link to="/" className="hover:text-primary transition-colors [&.active]:text-primary [&.active]:font-semibold">
+            <Link
+              to="/"
+              className="hover:text-primary transition-colors [&.active]:text-primary [&.active]:font-semibold"
+            >
               Home
             </Link>
-            <Link to="/shop" className="hover:text-primary transition-colors [&.active]:text-primary [&.active]:font-semibold">
+            <Link
+              to="/shop"
+              className="hover:text-primary transition-colors [&.active]:text-primary [&.active]:font-semibold"
+            >
               Shop
             </Link>
-            <Link to="/account" className="hover:text-primary transition-colors [&.active]:text-primary [&.active]:font-semibold">
+            <Link
+              to="/account"
+              className="hover:text-primary transition-colors [&.active]:text-primary [&.active]:font-semibold"
+            >
               Orders
             </Link>
 
             {/* Render Admin Panel ONLY if logged in as Admin */}
             {user.isLoggedIn && user.role === "admin" && (
-              <Link to="/admin" className="hover:text-primary transition-colors [&.active]:text-primary [&.active]:font-semibold flex items-center gap-1 text-primary">
+              <Link
+                to="/admin"
+                className="hover:text-primary transition-colors [&.active]:text-primary [&.active]:font-semibold flex items-center gap-1 text-primary"
+              >
                 👑 Admin Panel
               </Link>
             )}
@@ -296,7 +323,11 @@ function GlobalHeader() {
         {/* Right Column: Wishlist, Cart & Login/Logout Controls */}
         <div className="md:col-span-4 flex items-center justify-end gap-2 sm:gap-3">
           {/* Wishlist Button */}
-          <Link to="/account" className="relative p-2 text-muted-foreground hover:text-primary transition-colors rounded-full hover:bg-muted/50" title="Wishlist">
+          <Link
+            to="/account"
+            className="relative p-2 text-muted-foreground hover:text-primary transition-colors rounded-full hover:bg-muted/50"
+            title="Wishlist"
+          >
             <Heart className="h-4 w-4 sm:h-5 sm:w-5" />
             {wishlist.length > 0 && (
               <span className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-primary text-primary-foreground text-[9px] font-bold flex items-center justify-center">
@@ -307,7 +338,11 @@ function GlobalHeader() {
 
           {/* Cart Button */}
           <Link to="/cart" className="relative">
-            <Button variant="outline" size="sm" className="rounded-xl px-2.5 sm:px-3 h-8 sm:h-9 text-xs font-semibold border-primary/30 text-foreground hover:bg-primary/10 gap-1.5 glass-card">
+            <Button
+              variant="outline"
+              size="sm"
+              className="rounded-xl px-2.5 sm:px-3 h-8 sm:h-9 text-xs font-semibold border-primary/30 text-foreground hover:bg-primary/10 gap-1.5 glass-card"
+            >
               <ShoppingBag className="h-4 w-4 text-primary" />
               <span className="hidden sm:inline">Cart</span>
               {cartItemCount > 0 && (
@@ -322,7 +357,10 @@ function GlobalHeader() {
           {!user.isLoggedIn ? (
             <Dialog open={isAuthModalOpen} onOpenChange={setIsAuthModalOpen}>
               <DialogTrigger asChild>
-                <Button size="sm" className="rounded-xl px-3 h-8 sm:h-9 text-xs font-semibold shadow-boutique gap-1.5">
+                <Button
+                  size="sm"
+                  className="rounded-xl px-3 h-8 sm:h-9 text-xs font-semibold shadow-boutique gap-1.5"
+                >
                   <LogIn className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">Login / Sign Up</span>
                   <span className="sm:hidden">Login</span>
@@ -333,8 +371,12 @@ function GlobalHeader() {
                   <div className="mx-auto w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-1">
                     <KeyRound className="h-5 w-5" />
                   </div>
-                  <DialogTitle className="text-xl font-display font-bold">DKN Portal Login</DialogTitle>
-                  <p className="text-xs text-muted-foreground">Access customer dashboard or admin control panel via Full-Stack Server Functions</p>
+                  <DialogTitle className="text-xl font-display font-bold">
+                    DKN Portal Login
+                  </DialogTitle>
+                  <p className="text-xs text-muted-foreground">
+                    Access customer dashboard or admin control panel via Full-Stack Server Functions
+                  </p>
                 </DialogHeader>
 
                 {/* Admin & Customer Credentials Banner */}
@@ -356,10 +398,23 @@ function GlobalHeader() {
                   </div>
 
                   <div className="flex gap-2 pt-1">
-                    <Button type="button" size="sm" onClick={handleAdminQuickLogin} disabled={isLoadingAuth} className="w-1/2 h-8 text-[11px] font-bold bg-primary text-primary-foreground">
+                    <Button
+                      type="button"
+                      size="sm"
+                      onClick={handleAdminQuickLogin}
+                      disabled={isLoadingAuth}
+                      className="w-1/2 h-8 text-[11px] font-bold bg-primary text-primary-foreground"
+                    >
                       {isLoadingAuth ? "Authenticating..." : "1-Click Admin"}
                     </Button>
-                    <Button type="button" size="sm" variant="outline" onClick={handleCustomerQuickLogin} disabled={isLoadingAuth} className="w-1/2 h-8 text-[11px] font-bold border-primary text-primary">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={handleCustomerQuickLogin}
+                      disabled={isLoadingAuth}
+                      className="w-1/2 h-8 text-[11px] font-bold border-primary text-primary"
+                    >
                       {isLoadingAuth ? "Authenticating..." : "1-Click Customer"}
                     </Button>
                   </div>
@@ -367,8 +422,12 @@ function GlobalHeader() {
 
                 <Tabs defaultValue="signin" className="w-full mt-2">
                   <TabsList className="grid grid-cols-2 w-full">
-                    <TabsTrigger value="signin" className="text-xs font-semibold">Sign In</TabsTrigger>
-                    <TabsTrigger value="signup" className="text-xs font-semibold">Create Account</TabsTrigger>
+                    <TabsTrigger value="signin" className="text-xs font-semibold">
+                      Sign In
+                    </TabsTrigger>
+                    <TabsTrigger value="signup" className="text-xs font-semibold">
+                      Create Account
+                    </TabsTrigger>
                   </TabsList>
 
                   <TabsContent value="signin" className="space-y-3 pt-3">
@@ -393,7 +452,11 @@ function GlobalHeader() {
                           required
                         />
                       </div>
-                      <Button type="submit" disabled={isLoadingAuth} className="w-full font-bold h-10 shadow-boutique">
+                      <Button
+                        type="submit"
+                        disabled={isLoadingAuth}
+                        className="w-full font-bold h-10 shadow-boutique"
+                      >
                         {isLoadingAuth ? "Authenticating Server..." : "Sign In to Portal"}
                       </Button>
                     </form>
@@ -430,7 +493,11 @@ function GlobalHeader() {
                           required
                         />
                       </div>
-                      <Button type="submit" disabled={isLoadingAuth} className="w-full font-bold h-10 shadow-boutique">
+                      <Button
+                        type="submit"
+                        disabled={isLoadingAuth}
+                        className="w-full font-bold h-10 shadow-boutique"
+                      >
                         {isLoadingAuth ? "Creating Account..." : "Create Customer Account"}
                       </Button>
                     </form>
@@ -440,11 +507,19 @@ function GlobalHeader() {
             </Dialog>
           ) : (
             <div className="flex items-center gap-2">
-              <Link to="/account" className="flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-xl border border-border bg-card hover:bg-muted transition-colors text-foreground">
+              <Link
+                to="/account"
+                className="flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-xl border border-border bg-card hover:bg-muted transition-colors text-foreground"
+              >
                 <UserIcon className="h-3.5 w-3.5 text-primary shrink-0" />
                 <span className="hidden sm:inline">{user.name.split(" ")[0]}</span>
               </Link>
-              <Button size="sm" variant="outline" onClick={handleLogout} className="rounded-xl px-2.5 sm:px-3 h-8 sm:h-9 text-xs font-semibold border-destructive/30 text-destructive hover:bg-destructive/10 gap-1">
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={handleLogout}
+                className="rounded-xl px-2.5 sm:px-3 h-8 sm:h-9 text-xs font-semibold border-destructive/30 text-destructive hover:bg-destructive/10 gap-1"
+              >
                 <LogOut className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Logout</span>
               </Button>
@@ -455,17 +530,28 @@ function GlobalHeader() {
           <div className="md:hidden">
             <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full text-foreground">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-8 w-8 rounded-full text-foreground"
+                >
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[280px] sm:w-[320px] p-6 space-y-6 glass-card">
+              <SheetContent
+                side="right"
+                className="w-[280px] sm:w-[320px] p-6 space-y-6 glass-card"
+              >
                 <SheetHeader className="text-left border-b border-border pb-4">
                   <SheetTitle className="font-display text-xl font-bold flex items-center gap-2">
                     <img src="/logo_dkn_1.png" alt="DKN" className="h-10 w-auto object-contain" />
                     <div className="flex flex-col">
-                      <span className="font-display font-bold text-lg text-foreground uppercase tracking-wider leading-none">DKN</span>
-                      <span className="text-[9px] text-primary font-semibold tracking-widest uppercase mt-0.5">Boutique Crafts</span>
+                      <span className="font-display font-bold text-lg text-foreground uppercase tracking-wider leading-none">
+                        DKN
+                      </span>
+                      <span className="text-[9px] text-primary font-semibold tracking-widest uppercase mt-0.5">
+                        Boutique Crafts
+                      </span>
                     </div>
                   </SheetTitle>
                   <p className="text-xs text-muted-foreground">Navigation Menu</p>
@@ -548,23 +634,44 @@ function GlobalFooter() {
           <div className="flex items-center gap-2.5">
             <img src="/logo_dkn_1.png" alt="DKN" className="h-10 w-auto object-contain" />
             <div className="flex flex-col">
-              <span className="font-display font-bold text-xl text-foreground uppercase tracking-wider leading-none">DKN</span>
-              <span className="text-[9px] text-primary font-semibold tracking-widest uppercase mt-0.5">Boutique Crafts</span>
+              <span className="font-display font-bold text-xl text-foreground uppercase tracking-wider leading-none">
+                DKN
+              </span>
+              <span className="text-[9px] text-primary font-semibold tracking-widest uppercase mt-0.5">
+                Boutique Crafts
+              </span>
             </div>
           </div>
           <p className="leading-relaxed">
-            DKN handcrafted satin ribbon bouquets, organza hair bands, gourmet chocolate flowers and luxury personalized gift boxes.
+            DKN handcrafted satin ribbon bouquets, organza hair bands, gourmet chocolate flowers and
+            luxury personalized gift boxes.
           </p>
         </div>
 
         <div className="space-y-2">
           <h4 className="font-semibold text-foreground text-sm">Quick Links</h4>
           <ul className="space-y-1.5">
-            <li><Link to="/" className="hover:text-primary transition-colors">Home</Link></li>
-            <li><Link to="/shop" className="hover:text-primary transition-colors">Shop Catalog</Link></li>
-            <li><Link to="/account" className="hover:text-primary transition-colors">Orders & Tracking</Link></li>
+            <li>
+              <Link to="/" className="hover:text-primary transition-colors">
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link to="/shop" className="hover:text-primary transition-colors">
+                Shop Catalog
+              </Link>
+            </li>
+            <li>
+              <Link to="/account" className="hover:text-primary transition-colors">
+                Orders & Tracking
+              </Link>
+            </li>
             {user.isLoggedIn && user.role === "admin" && (
-              <li><Link to="/admin" className="hover:text-primary transition-colors">Admin Panel</Link></li>
+              <li>
+                <Link to="/admin" className="hover:text-primary transition-colors">
+                  Admin Panel
+                </Link>
+              </li>
             )}
           </ul>
         </div>
@@ -582,7 +689,8 @@ function GlobalFooter() {
         <div className="space-y-2">
           <h4 className="font-semibold text-foreground text-sm">DKN Promise</h4>
           <p className="leading-relaxed">
-            Every petal is individually hand-rolled and inspected in our studio. Sealed with signature DKN ribbon and gift note.
+            Every petal is individually hand-rolled and inspected in our studio. Sealed with
+            signature DKN ribbon and gift note.
           </p>
         </div>
       </div>

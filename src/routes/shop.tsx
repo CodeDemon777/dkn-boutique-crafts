@@ -11,7 +11,7 @@ import {
   Check,
   RotateCcw,
   Sparkles,
-  ChevronDown
+  ChevronDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,17 +19,27 @@ import { Badge } from "@/components/ui/badge";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Slider } from "@/components/ui/slider";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/shop")({
   head: () => ({
     meta: [
       { title: "Catalog — DKN" },
-      { name: "description", content: "Filter and search handmade satin bouquets, hair accessories, chocolate flowers, and personalized DKN boutique gifts." }
-    ]
+      {
+        name: "description",
+        content:
+          "Filter and search handmade satin bouquets, hair accessories, chocolate flowers, and personalized DKN boutique gifts.",
+      },
+    ],
   }),
-  component: ShopPage
+  component: ShopPage,
 });
 
 const CATEGORIES = [
@@ -38,7 +48,7 @@ const CATEGORIES = [
   "Chocolate Bouquets",
   "Gift Hampers",
   "Greeting Cards",
-  "Resin & Keychains"
+  "Resin & Keychains",
 ];
 
 const OCCASIONS = ["Wedding", "Birthday", "Anniversary", "Baby Shower", "Valentine", "Diwali"];
@@ -51,16 +61,24 @@ const COLORS = [
   { name: "Cocoa", hex: "#7B3F00" },
   { name: "Lavender", hex: "#E6E6FA" },
   { name: "Sage", hex: "#9CAF88" },
-  { name: "Red", hex: "#C41E3A" }
+  { name: "Red", hex: "#C41E3A" },
 ];
 
-const MATERIALS = ["Satin Ribbon", "Velvet", "Silk", "Resin", "Chocolate", "Dried Floral", "Cardstock"];
+const MATERIALS = [
+  "Satin Ribbon",
+  "Velvet",
+  "Silk",
+  "Resin",
+  "Chocolate",
+  "Dried Floral",
+  "Cardstock",
+];
 
 const COLLECTIONS = [
   "Wedding Grace",
   "Celebration Delights",
   "Eternal Floral",
-  "Artisanal Keepsakes"
+  "Artisanal Keepsakes",
 ];
 
 function ShopPage() {
@@ -77,7 +95,9 @@ function ShopPage() {
   const [onlyNew, setOnlyNew] = useState(false);
   const [onlyBestSellers, setOnlyBestSellers] = useState(false);
   const [onlyInStock, setOnlyInStock] = useState(false);
-  const [sortBy, setSortBy] = useState<"featured" | "price-low" | "price-high" | "rating" | "newest">("featured");
+  const [sortBy, setSortBy] = useState<
+    "featured" | "price-low" | "price-high" | "rating" | "newest"
+  >("featured");
 
   const toggleArrayItem = (arr: string[], setArr: (val: string[]) => void, item: string) => {
     if (arr.includes(item)) {
@@ -114,33 +134,45 @@ function ShopPage() {
     (onlyInStock ? 1 : 0);
 
   const filteredProducts = useMemo(() => {
-    return products.filter((p) => {
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
-        const matchesName = p.name.toLowerCase().includes(q);
-        const matchesCat = p.category.toLowerCase().includes(q);
-        const matchesDesc = p.description.toLowerCase().includes(q);
-        if (!matchesName && !matchesCat && !matchesDesc) return false;
-      }
+    return products
+      .filter((p) => {
+        if (searchQuery.trim()) {
+          const q = searchQuery.toLowerCase();
+          const matchesName = p.name.toLowerCase().includes(q);
+          const matchesCat = p.category.toLowerCase().includes(q);
+          const matchesDesc = p.description.toLowerCase().includes(q);
+          if (!matchesName && !matchesCat && !matchesDesc) return false;
+        }
 
-      if (selectedCategories.length > 0 && !selectedCategories.includes(p.category)) return false;
-      if (selectedOccasions.length > 0 && !p.occasion.some((occ) => selectedOccasions.includes(occ))) return false;
-      if (selectedColors.length > 0 && !p.color.some((col) => selectedColors.includes(col))) return false;
-      if (selectedMaterials.length > 0 && !p.material.some((mat) => selectedMaterials.includes(mat))) return false;
-      if (selectedCollections.length > 0 && !selectedCollections.includes(p.collection)) return false;
-      if (p.price < priceRange[0] || p.price > priceRange[1]) return false;
-      if (onlyNew && !p.isNew) return false;
-      if (onlyBestSellers && !p.isBestSeller) return false;
-      if (onlyInStock && !p.inStock) return false;
+        if (selectedCategories.length > 0 && !selectedCategories.includes(p.category)) return false;
+        if (
+          selectedOccasions.length > 0 &&
+          !p.occasion.some((occ) => selectedOccasions.includes(occ))
+        )
+          return false;
+        if (selectedColors.length > 0 && !p.color.some((col) => selectedColors.includes(col)))
+          return false;
+        if (
+          selectedMaterials.length > 0 &&
+          !p.material.some((mat) => selectedMaterials.includes(mat))
+        )
+          return false;
+        if (selectedCollections.length > 0 && !selectedCollections.includes(p.collection))
+          return false;
+        if (p.price < priceRange[0] || p.price > priceRange[1]) return false;
+        if (onlyNew && !p.isNew) return false;
+        if (onlyBestSellers && !p.isBestSeller) return false;
+        if (onlyInStock && !p.inStock) return false;
 
-      return true;
-    }).sort((a, b) => {
-      if (sortBy === "price-low") return a.price - b.price;
-      if (sortBy === "price-high") return b.price - a.price;
-      if (sortBy === "rating") return b.rating - a.rating;
-      if (sortBy === "newest") return Number(b.isNew) - Number(a.isNew);
-      return 0;
-    });
+        return true;
+      })
+      .sort((a, b) => {
+        if (sortBy === "price-low") return a.price - b.price;
+        if (sortBy === "price-high") return b.price - a.price;
+        if (sortBy === "rating") return b.rating - a.rating;
+        if (sortBy === "newest") return Number(b.isNew) - Number(a.isNew);
+        return 0;
+      });
   }, [
     products,
     searchQuery,
@@ -153,7 +185,7 @@ function ShopPage() {
     onlyNew,
     onlyBestSellers,
     onlyInStock,
-    sortBy
+    sortBy,
   ]);
 
   const FilterSidebarContent = (
@@ -164,7 +196,12 @@ function ShopPage() {
           Filter DKN Catalog
         </h3>
         {activeFilterCount > 0 && (
-          <Button variant="ghost" size="sm" onClick={clearAllFilters} className="text-xs text-primary hover:text-primary/80 h-7 px-2">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={clearAllFilters}
+            className="text-xs text-primary hover:text-primary/80 h-7 px-2"
+          >
             <RotateCcw className="h-3 w-3 mr-1" /> Reset ({activeFilterCount})
           </Button>
         )}
@@ -175,10 +212,15 @@ function ShopPage() {
         <label className="font-medium text-foreground text-xs block">Category</label>
         <div className="space-y-1.5">
           {CATEGORIES.map((cat) => (
-            <label key={cat} className="flex items-center gap-2 text-muted-foreground hover:text-foreground cursor-pointer transition-colors">
+            <label
+              key={cat}
+              className="flex items-center gap-2 text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+            >
               <Checkbox
                 checked={selectedCategories.includes(cat)}
-                onCheckedChange={() => toggleArrayItem(selectedCategories, setSelectedCategories, cat)}
+                onCheckedChange={() =>
+                  toggleArrayItem(selectedCategories, setSelectedCategories, cat)
+                }
               />
               <span>{cat}</span>
             </label>
@@ -190,7 +232,9 @@ function ShopPage() {
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
           <label className="font-medium text-foreground text-xs">Price Range</label>
-          <span className="text-xs font-semibold text-primary">₹{priceRange[0]} – ₹{priceRange[1]}</span>
+          <span className="text-xs font-semibold text-primary">
+            ₹{priceRange[0]} – ₹{priceRange[1]}
+          </span>
         </div>
         <Slider
           value={[priceRange[0], priceRange[1]]}
@@ -241,7 +285,11 @@ function ShopPage() {
                 }`}
                 style={{ backgroundColor: col.hex }}
               >
-                {isSel && <Check className={`h-3 w-3 ${["Ivory", "Peach", "Blush"].includes(col.name) ? "text-foreground" : "text-white"}`} />}
+                {isSel && (
+                  <Check
+                    className={`h-3 w-3 ${["Ivory", "Peach", "Blush"].includes(col.name) ? "text-foreground" : "text-white"}`}
+                  />
+                )}
               </button>
             );
           })}
@@ -253,10 +301,15 @@ function ShopPage() {
         <label className="font-medium text-foreground text-xs block">Material</label>
         <div className="space-y-1.5">
           {MATERIALS.map((mat) => (
-            <label key={mat} className="flex items-center gap-2 text-muted-foreground hover:text-foreground cursor-pointer">
+            <label
+              key={mat}
+              className="flex items-center gap-2 text-muted-foreground hover:text-foreground cursor-pointer"
+            >
               <Checkbox
                 checked={selectedMaterials.includes(mat)}
-                onCheckedChange={() => toggleArrayItem(selectedMaterials, setSelectedMaterials, mat)}
+                onCheckedChange={() =>
+                  toggleArrayItem(selectedMaterials, setSelectedMaterials, mat)
+                }
               />
               <span>{mat}</span>
             </label>
@@ -290,12 +343,15 @@ function ShopPage() {
       {/* Header Banner */}
       <div className="border-b border-border py-8 px-4 bg-gradient-boutique">
         <div className="max-w-7xl mx-auto text-center space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-widest text-primary">DKN Storefront</span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+            DKN Storefront
+          </span>
           <h1 className="text-3xl md:text-4xl font-display font-bold text-foreground">
             DKN Handcrafted Collection
           </h1>
           <p className="text-muted-foreground max-w-md mx-auto text-xs">
-            Filter by ribbon shades, materials, occasions, or prices to find your bespoke DKN floral arrangement.
+            Filter by ribbon shades, materials, occasions, or prices to find your bespoke DKN floral
+            arrangement.
           </p>
         </div>
       </div>
@@ -345,7 +401,12 @@ function ShopPage() {
               <strong className="text-foreground">{filteredProducts.length}</strong> items
             </span>
 
-            <Select value={sortBy} onValueChange={(val: any) => setSortBy(val)}>
+            <Select
+              value={sortBy}
+              onValueChange={(val: "featured" | "price-low" | "price-high" | "rating" | "newest") =>
+                setSortBy(val)
+              }
+            >
               <SelectTrigger className="w-[150px] h-9 text-xs">
                 <SelectValue placeholder="Sort by" />
               </SelectTrigger>
@@ -366,25 +427,43 @@ function ShopPage() {
             <span className="text-[11px] text-muted-foreground font-medium mr-1">Active:</span>
             {searchQuery && (
               <Badge variant="secondary" className="gap-1 text-[11px] font-normal">
-                "{searchQuery}" <X className="h-3 w-3 cursor-pointer" onClick={() => setSearchQuery("")} />
+                "{searchQuery}"{" "}
+                <X className="h-3 w-3 cursor-pointer" onClick={() => setSearchQuery("")} />
               </Badge>
             )}
             {selectedCategories.map((cat) => (
               <Badge key={cat} variant="secondary" className="gap-1 text-[11px] font-normal">
-                {cat} <X className="h-3 w-3 cursor-pointer" onClick={() => toggleArrayItem(selectedCategories, setSelectedCategories, cat)} />
+                {cat}{" "}
+                <X
+                  className="h-3 w-3 cursor-pointer"
+                  onClick={() => toggleArrayItem(selectedCategories, setSelectedCategories, cat)}
+                />
               </Badge>
             ))}
             {selectedOccasions.map((occ) => (
               <Badge key={occ} variant="secondary" className="gap-1 text-[11px] font-normal">
-                {occ} <X className="h-3 w-3 cursor-pointer" onClick={() => toggleArrayItem(selectedOccasions, setSelectedOccasions, occ)} />
+                {occ}{" "}
+                <X
+                  className="h-3 w-3 cursor-pointer"
+                  onClick={() => toggleArrayItem(selectedOccasions, setSelectedOccasions, occ)}
+                />
               </Badge>
             ))}
             {selectedColors.map((col) => (
               <Badge key={col} variant="secondary" className="gap-1 text-[11px] font-normal">
-                {col} <X className="h-3 w-3 cursor-pointer" onClick={() => toggleArrayItem(selectedColors, setSelectedColors, col)} />
+                {col}{" "}
+                <X
+                  className="h-3 w-3 cursor-pointer"
+                  onClick={() => toggleArrayItem(selectedColors, setSelectedColors, col)}
+                />
               </Badge>
             ))}
-            <Button variant="ghost" size="sm" onClick={clearAllFilters} className="text-[11px] text-primary h-6 px-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={clearAllFilters}
+              className="text-[11px] text-primary h-6 px-2"
+            >
               Clear All
             </Button>
           </div>
@@ -404,7 +483,9 @@ function ShopPage() {
             {filteredProducts.length === 0 ? (
               <div className="text-center py-16 bg-card rounded-2xl border border-border p-8">
                 <Sparkles className="h-10 w-10 text-muted-foreground mx-auto mb-3" />
-                <h3 className="text-base font-semibold text-foreground mb-1">No DKN items match your filter criteria</h3>
+                <h3 className="text-base font-semibold text-foreground mb-1">
+                  No DKN items match your filter criteria
+                </h3>
                 <p className="text-xs text-muted-foreground max-w-sm mx-auto mb-5">
                   Try broadening your price range or clearing selected colors and categories.
                 </p>
@@ -415,7 +496,12 @@ function ShopPage() {
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filteredProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} wishlist={wishlist} store={store} />
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    wishlist={wishlist}
+                    store={store}
+                  />
                 ))}
               </div>
             )}
@@ -426,7 +512,15 @@ function ShopPage() {
   );
 }
 
-function ProductCard({ product, wishlist, store }: { product: Product; wishlist: string[]; store: any }) {
+function ProductCard({
+  product,
+  wishlist,
+  store,
+}: {
+  product: Product;
+  wishlist: string[];
+  store: ReturnType<typeof useStore>;
+}) {
   const isWishlisted = wishlist.includes(product.id);
 
   const handleAddToCart = (e: React.MouseEvent) => {
@@ -436,7 +530,7 @@ function ProductCard({ product, wishlist, store }: { product: Product; wishlist:
       product,
       quantity: 1,
       selectedColor: product.options.colors?.[0] || product.color[0],
-      selectedSize: product.options.sizes?.[0] || "Standard"
+      selectedSize: product.options.sizes?.[0] || "Standard",
     });
     toast.success(`Added ${product.name} to cart!`);
   };
@@ -487,7 +581,11 @@ function ProductCard({ product, wishlist, store }: { product: Product; wishlist:
             </div>
           </div>
 
-          <Link to="/product/$productId" params={{ productId: product.id }} className="group-hover:text-primary transition-colors">
+          <Link
+            to="/product/$productId"
+            params={{ productId: product.id }}
+            className="group-hover:text-primary transition-colors"
+          >
             <h3 className="font-semibold text-foreground text-xs sm:text-sm line-clamp-1">
               {product.name}
             </h3>
@@ -498,7 +596,9 @@ function ProductCard({ product, wishlist, store }: { product: Product; wishlist:
           <div className="flex items-baseline gap-1.5">
             <span className="font-bold text-foreground text-sm sm:text-base">₹{product.price}</span>
             {product.originalPrice && (
-              <span className="text-[11px] text-muted-foreground line-through">₹{product.originalPrice}</span>
+              <span className="text-[11px] text-muted-foreground line-through">
+                ₹{product.originalPrice}
+              </span>
             )}
           </div>
 

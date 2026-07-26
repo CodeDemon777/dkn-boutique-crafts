@@ -20,14 +20,26 @@ import {
   RefreshCw,
   Sparkles,
   SlidersHorizontal,
-  ArrowUpRight
+  ArrowUpRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import {
@@ -42,17 +54,21 @@ import {
   PieChart,
   Pie,
   Cell,
-  CartesianGrid
+  CartesianGrid,
 } from "recharts";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
       { title: "Admin Portal & Operations — DKN" },
-      { name: "description", content: "DKN store analytics, revenue charts, low-stock alerts, catalog CRUD management, and coupon administration." }
-    ]
+      {
+        name: "description",
+        content:
+          "DKN store analytics, revenue charts, low-stock alerts, catalog CRUD management, and coupon administration.",
+      },
+    ],
   }),
-  component: AdminDashboardPage
+  component: AdminDashboardPage,
 });
 
 function AdminDashboardPage() {
@@ -72,8 +88,12 @@ function AdminDashboardPage() {
   const [prodPrice, setProdPrice] = useState("1499");
   const [prodCategory, setProdCategory] = useState("Bridal Bouquets");
   const [prodStock, setProdStock] = useState("10");
-  const [prodImage, setProdImage] = useState("https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80");
-  const [prodDesc, setProdDesc] = useState("Handcrafted satin ribbon bouquet made by master DKN artisans.");
+  const [prodImage, setProdImage] = useState(
+    "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80",
+  );
+  const [prodDesc, setProdDesc] = useState(
+    "Handcrafted satin ribbon bouquet made by master DKN artisans.",
+  );
 
   // Edit Product Modal State
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
@@ -117,7 +137,7 @@ function AdminDashboardPage() {
       description: prodDesc,
       features: ["100% Handmade", "Includes DKN gift box"],
       options: { colors: ["Blush", "Ivory"], sizes: ["Standard"] },
-      badge: "New Arrival"
+      badge: "New Arrival",
     });
     toast.success(`Product '${prodName}' added to DKN store catalog!`);
     setIsAddProductOpen(false);
@@ -149,7 +169,7 @@ function AdminDashboardPage() {
       inStock: Number(editStock) > 0,
       images: [editImage],
       description: editDesc,
-      badge: editBadge.trim() || null
+      badge: editBadge.trim() || null,
     });
 
     toast.success(`Updated ${editName} successfully!`);
@@ -165,7 +185,7 @@ function AdminDashboardPage() {
       minSpend: Number(couponMin),
       isActive: true,
       usageCount: 0,
-      expiryDate: "2026-12-31"
+      expiryDate: "2026-12-31",
     });
     toast.success(`Coupon code '${couponCode}' created!`);
     setIsAddCouponOpen(false);
@@ -189,20 +209,20 @@ function AdminDashboardPage() {
     { month: "Apr", revenue: 74000, orders: 48 },
     { month: "May", revenue: 89000, orders: 62 },
     { month: "Jun", revenue: 95000, orders: 71 },
-    { month: "Jul", revenue: totalRevenue + 120000, orders: totalOrders + 85 }
+    { month: "Jul", revenue: totalRevenue + 120000, orders: totalOrders + 85 },
   ];
 
   const categoryPieData = [
     { name: "Bridal Bouquets", value: 45, color: "#D96C8B" },
     { name: "Hair Accessories", value: 25, color: "#C8B6E2" },
     { name: "Chocolate Bouquets", value: 18, color: "#D4AF37" },
-    { name: "Gift Hampers", value: 12, color: "#9CAF88" }
+    { name: "Gift Hampers", value: 12, color: "#9CAF88" },
   ];
 
   const topSellingBarData = products.slice(0, 5).map((p) => ({
     name: p.name.length > 12 ? p.name.slice(0, 12) + "..." : p.name,
-    sales: (p.reviewsCount * 3) + Math.floor(Math.random() * 20),
-    revenue: p.price * 15
+    sales: p.reviewsCount * 3 + Math.floor(Math.random() * 20),
+    revenue: p.price * 15,
   }));
 
   return (
@@ -219,7 +239,9 @@ function AdminDashboardPage() {
             <h1 className="text-2xl sm:text-3xl font-display font-bold text-foreground">
               Admin Control Center & Analytics
             </h1>
-            <p className="text-xs text-muted-foreground">Create, Edit & Restock Products, Manage Orders, and View Financial Metrics.</p>
+            <p className="text-xs text-muted-foreground">
+              Create, Edit & Restock Products, Manage Orders, and View Financial Metrics.
+            </p>
           </div>
 
           <div className="flex gap-2">
@@ -237,10 +259,14 @@ function AdminDashboardPage() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
           <div className="p-4 sm:p-5 rounded-2xl glass-card border border-border space-y-1">
             <div className="flex items-center justify-between text-muted-foreground">
-              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider">Total Revenue</span>
+              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
+                Total Revenue
+              </span>
               <DollarSign className="h-4 w-4 text-primary shrink-0" />
             </div>
-            <p className="text-xl sm:text-2xl font-bold text-foreground">₹{totalRevenue.toLocaleString()}</p>
+            <p className="text-xl sm:text-2xl font-bold text-foreground">
+              ₹{totalRevenue.toLocaleString()}
+            </p>
             <p className="text-[10px] sm:text-[11px] text-emerald-600 font-medium flex items-center gap-0.5">
               <TrendingUp className="h-3 w-3" /> +18.4% growth
             </p>
@@ -248,7 +274,9 @@ function AdminDashboardPage() {
 
           <div className="p-4 sm:p-5 rounded-2xl glass-card border border-border space-y-1">
             <div className="flex items-center justify-between text-muted-foreground">
-              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider">Total Orders</span>
+              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
+                Total Orders
+              </span>
               <ShoppingBag className="h-4 w-4 text-primary shrink-0" />
             </div>
             <p className="text-xl sm:text-2xl font-bold text-foreground">{totalOrders}</p>
@@ -257,16 +285,26 @@ function AdminDashboardPage() {
 
           <div className="p-4 sm:p-5 rounded-2xl glass-card border border-border space-y-1">
             <div className="flex items-center justify-between text-muted-foreground">
-              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider">Low Stock Alerts</span>
-              <AlertTriangle className={`h-4 w-4 ${lowStockProducts.length > 0 ? "text-amber-500 animate-pulse" : "text-emerald-500"} shrink-0`} />
+              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
+                Low Stock Alerts
+              </span>
+              <AlertTriangle
+                className={`h-4 w-4 ${lowStockProducts.length > 0 ? "text-amber-500 animate-pulse" : "text-emerald-500"} shrink-0`}
+              />
             </div>
-            <p className="text-xl sm:text-2xl font-bold text-foreground">{lowStockProducts.length}</p>
-            <p className="text-[10px] sm:text-[11px] text-amber-600 font-medium">Items ≤ 5 stock count</p>
+            <p className="text-xl sm:text-2xl font-bold text-foreground">
+              {lowStockProducts.length}
+            </p>
+            <p className="text-[10px] sm:text-[11px] text-amber-600 font-medium">
+              Items ≤ 5 stock count
+            </p>
           </div>
 
           <div className="p-4 sm:p-5 rounded-2xl glass-card border border-border space-y-1">
             <div className="flex items-center justify-between text-muted-foreground">
-              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider">Active Crafts</span>
+              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
+                Active Crafts
+              </span>
               <Package className="h-4 w-4 text-primary shrink-0" />
             </div>
             <p className="text-xl sm:text-2xl font-bold text-foreground">{activeProductsCount}</p>
@@ -275,11 +313,17 @@ function AdminDashboardPage() {
 
           <div className="p-4 sm:p-5 rounded-2xl glass-card border border-border space-y-1 col-span-2 sm:col-span-1">
             <div className="flex items-center justify-between text-muted-foreground">
-              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider">Coupons Active</span>
+              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
+                Coupons Active
+              </span>
               <Tag className="h-4 w-4 text-primary shrink-0" />
             </div>
-            <p className="text-xl sm:text-2xl font-bold text-foreground">{coupons.filter(c => c.isActive).length}</p>
-            <p className="text-[10px] sm:text-[11px] text-muted-foreground">{coupons.length} total codes</p>
+            <p className="text-xl sm:text-2xl font-bold text-foreground">
+              {coupons.filter((c) => c.isActive).length}
+            </p>
+            <p className="text-[10px] sm:text-[11px] text-muted-foreground">
+              {coupons.length} total codes
+            </p>
           </div>
         </div>
 
@@ -289,16 +333,30 @@ function AdminDashboardPage() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-amber-700 font-semibold text-xs sm:text-sm">
                 <AlertTriangle className="h-4 w-4 sm:h-5 sm:w-5 text-amber-600 shrink-0" />
-                <span>Low Stock Warning! {lowStockProducts.length} items require immediate restocking.</span>
+                <span>
+                  Low Stock Warning! {lowStockProducts.length} items require immediate restocking.
+                </span>
               </div>
             </div>
             <div className="flex flex-wrap gap-2 sm:gap-3">
               {lowStockProducts.map((p) => (
-                <div key={p.id} className="flex items-center justify-between gap-3 bg-background/80 p-2.5 rounded-xl border border-amber-500/20 text-xs flex-1 min-w-[220px]">
-                  <span className="font-semibold text-foreground truncate max-w-[140px]">{p.name}</span>
+                <div
+                  key={p.id}
+                  className="flex items-center justify-between gap-3 bg-background/80 p-2.5 rounded-xl border border-amber-500/20 text-xs flex-1 min-w-[220px]"
+                >
+                  <span className="font-semibold text-foreground truncate max-w-[140px]">
+                    {p.name}
+                  </span>
                   <div className="flex items-center gap-2">
-                    <Badge variant="destructive" className="text-[10px]">{p.stockCount} Left</Badge>
-                    <Button size="sm" variant="outline" onClick={() => setRestockProduct(p)} className="h-7 text-[11px] px-2 font-semibold">
+                    <Badge variant="destructive" className="text-[10px]">
+                      {p.stockCount} Left
+                    </Badge>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => setRestockProduct(p)}
+                      className="h-7 text-[11px] px-2 font-semibold"
+                    >
                       + Restock
                     </Button>
                   </div>
@@ -312,16 +370,28 @@ function AdminDashboardPage() {
         <Tabs defaultValue="products" className="space-y-6">
           <div className="overflow-x-auto pb-1 scrollbar-none">
             <TabsList className="flex w-max min-w-full bg-muted/50 p-1 rounded-2xl h-auto gap-1">
-              <TabsTrigger value="products" className="gap-2 text-xs font-semibold py-2.5 px-3 shrink-0">
+              <TabsTrigger
+                value="products"
+                className="gap-2 text-xs font-semibold py-2.5 px-3 shrink-0"
+              >
                 <Package className="h-3.5 w-3.5" /> Product Management & Editor ({products.length})
               </TabsTrigger>
-              <TabsTrigger value="analytics" className="gap-2 text-xs font-semibold py-2.5 px-3 shrink-0">
+              <TabsTrigger
+                value="analytics"
+                className="gap-2 text-xs font-semibold py-2.5 px-3 shrink-0"
+              >
                 <BarChart3 className="h-3.5 w-3.5" /> Revenue & Charts
               </TabsTrigger>
-              <TabsTrigger value="coupons" className="gap-2 text-xs font-semibold py-2.5 px-3 shrink-0">
+              <TabsTrigger
+                value="coupons"
+                className="gap-2 text-xs font-semibold py-2.5 px-3 shrink-0"
+              >
                 <Tag className="h-3.5 w-3.5" /> Coupon Vouchers ({coupons.length})
               </TabsTrigger>
-              <TabsTrigger value="orders" className="gap-2 text-xs font-semibold py-2.5 px-3 shrink-0">
+              <TabsTrigger
+                value="orders"
+                className="gap-2 text-xs font-semibold py-2.5 px-3 shrink-0"
+              >
                 <ShoppingBag className="h-3.5 w-3.5" /> Order Fulfillment ({orders.length})
               </TabsTrigger>
             </TabsList>
@@ -331,8 +401,12 @@ function AdminDashboardPage() {
           <TabsContent value="products" className="space-y-4">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <div>
-                <h2 className="text-lg sm:text-xl font-display font-bold text-foreground">Products & Inventory Editor</h2>
-                <p className="text-xs text-muted-foreground">Create new products or click "Edit" to modify price, stock, images & details.</p>
+                <h2 className="text-lg sm:text-xl font-display font-bold text-foreground">
+                  Products & Inventory Editor
+                </h2>
+                <p className="text-xs text-muted-foreground">
+                  Create new products or click "Edit" to modify price, stock, images & details.
+                </p>
               </div>
 
               <Dialog open={isAddProductOpen} onOpenChange={setIsAddProductOpen}>
@@ -348,22 +422,39 @@ function AdminDashboardPage() {
                   <form onSubmit={handleCreateProduct} className="space-y-3 text-xs mt-2">
                     <div>
                       <label className="font-semibold block mb-1">Product Title</label>
-                      <Input value={prodName} onChange={(e) => setProdName(e.target.value)} required placeholder="e.g. Royal Gold Satin Posy" />
+                      <Input
+                        value={prodName}
+                        onChange={(e) => setProdName(e.target.value)}
+                        required
+                        placeholder="e.g. Royal Gold Satin Posy"
+                      />
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       <div>
                         <label className="font-semibold block mb-1">Price (₹)</label>
-                        <Input type="number" value={prodPrice} onChange={(e) => setProdPrice(e.target.value)} required />
+                        <Input
+                          type="number"
+                          value={prodPrice}
+                          onChange={(e) => setProdPrice(e.target.value)}
+                          required
+                        />
                       </div>
                       <div>
                         <label className="font-semibold block mb-1">Initial Stock</label>
-                        <Input type="number" value={prodStock} onChange={(e) => setProdStock(e.target.value)} required />
+                        <Input
+                          type="number"
+                          value={prodStock}
+                          onChange={(e) => setProdStock(e.target.value)}
+                          required
+                        />
                       </div>
                     </div>
                     <div>
                       <label className="font-semibold block mb-1">Category</label>
                       <Select value={prodCategory} onValueChange={setProdCategory}>
-                        <SelectTrigger><SelectValue /></SelectTrigger>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="Bridal Bouquets">Bridal Bouquets</SelectItem>
                           <SelectItem value="Hair Accessories">Hair Accessories</SelectItem>
@@ -376,13 +467,24 @@ function AdminDashboardPage() {
                     </div>
                     <div>
                       <label className="font-semibold block mb-1">Image URL</label>
-                      <Input value={prodImage} onChange={(e) => setProdImage(e.target.value)} required />
+                      <Input
+                        value={prodImage}
+                        onChange={(e) => setProdImage(e.target.value)}
+                        required
+                      />
                     </div>
                     <div>
                       <label className="font-semibold block mb-1">Description</label>
-                      <Textarea value={prodDesc} onChange={(e) => setProdDesc(e.target.value)} rows={2} required />
+                      <Textarea
+                        value={prodDesc}
+                        onChange={(e) => setProdDesc(e.target.value)}
+                        rows={2}
+                        required
+                      />
                     </div>
-                    <Button type="submit" className="w-full font-bold">Create Product</Button>
+                    <Button type="submit" className="w-full font-bold">
+                      Create Product
+                    </Button>
                   </form>
                 </DialogContent>
               </Dialog>
@@ -405,7 +507,11 @@ function AdminDashboardPage() {
                   {products.map((p) => (
                     <tr key={p.id} className="hover:bg-muted/20">
                       <td className="py-3 px-4 font-semibold text-foreground flex items-center gap-3">
-                        <img src={p.images[0]} alt="" className="w-10 h-10 rounded-lg object-cover bg-muted shrink-0" />
+                        <img
+                          src={p.images[0]}
+                          alt=""
+                          className="w-10 h-10 rounded-lg object-cover bg-muted shrink-0"
+                        />
                         <div>
                           <p className="line-clamp-1">{p.name}</p>
                           <span className="text-[10px] text-muted-foreground">{p.id}</span>
@@ -415,22 +521,47 @@ function AdminDashboardPage() {
                       <td className="py-3 px-4 font-bold text-foreground">₹{p.price}</td>
                       <td className="py-3 px-4">
                         {p.stockCount <= 5 ? (
-                          <Badge variant="destructive" className="text-[10px]">{p.stockCount} Low</Badge>
+                          <Badge variant="destructive" className="text-[10px]">
+                            {p.stockCount} Low
+                          </Badge>
                         ) : (
-                          <span className="text-emerald-600 font-semibold">{p.stockCount} in stock</span>
+                          <span className="text-emerald-600 font-semibold">
+                            {p.stockCount} in stock
+                          </span>
                         )}
                       </td>
                       <td className="py-3 px-4 text-muted-foreground">
-                        {p.badge ? <Badge variant="outline" className="text-[10px]">{p.badge}</Badge> : "-"}
+                        {p.badge ? (
+                          <Badge variant="outline" className="text-[10px]">
+                            {p.badge}
+                          </Badge>
+                        ) : (
+                          "-"
+                        )}
                       </td>
                       <td className="py-3 px-4 text-right space-x-1">
-                        <Button size="sm" variant="outline" onClick={() => handleOpenEditProduct(p)} className="h-7 text-[11px] px-2 font-medium gap-1 text-primary border-primary/30">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => handleOpenEditProduct(p)}
+                          className="h-7 text-[11px] px-2 font-medium gap-1 text-primary border-primary/30"
+                        >
                           <Edit3 className="h-3 w-3" /> Edit
                         </Button>
-                        <Button size="sm" variant="ghost" onClick={() => setRestockProduct(p)} className="h-7 text-[11px] px-2">
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => setRestockProduct(p)}
+                          className="h-7 text-[11px] px-2"
+                        >
                           Restock
                         </Button>
-                        <Button size="sm" variant="ghost" onClick={() => store.deleteProduct(p.id)} className="h-7 text-[11px] px-2 text-destructive">
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => store.deleteProduct(p.id)}
+                          className="h-7 text-[11px] px-2 text-destructive"
+                        >
                           Delete
                         </Button>
                       </td>
@@ -448,25 +579,51 @@ function AdminDashboardPage() {
               <div className="lg:col-span-2 p-4 sm:p-6 rounded-3xl glass-card border border-border space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="font-display font-bold text-foreground text-base sm:text-lg">Revenue Growth & Order Trends</h3>
+                    <h3 className="font-display font-bold text-foreground text-base sm:text-lg">
+                      Revenue Growth & Order Trends
+                    </h3>
                     <p className="text-xs text-muted-foreground">Monthly sales breakdown in INR</p>
                   </div>
-                  <Badge variant="outline" className="text-xs font-medium">Monthly</Badge>
+                  <Badge variant="outline" className="text-xs font-medium">
+                    Monthly
+                  </Badge>
                 </div>
                 <div className="h-56 sm:h-72 w-full pt-4">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={revenueChartData}>
                       <defs>
                         <linearGradient id="colorRev" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#D96C8B" stopOpacity={0.4}/>
-                          <stop offset="95%" stopColor="#D96C8B" stopOpacity={0}/>
+                          <stop offset="5%" stopColor="#D96C8B" stopOpacity={0.4} />
+                          <stop offset="95%" stopColor="#D96C8B" stopOpacity={0} />
                         </linearGradient>
                       </defs>
                       <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
-                      <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} />
-                      <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11 }} tickFormatter={(v) => `₹${v / 1000}k`} />
-                      <Tooltip formatter={(value: any) => [`₹${Number(value).toLocaleString()}`, "Revenue"]} />
-                      <Area type="monotone" dataKey="revenue" stroke="#D96C8B" strokeWidth={3} fillOpacity={1} fill="url(#colorRev)" />
+                      <XAxis
+                        dataKey="month"
+                        tickLine={false}
+                        axisLine={false}
+                        tick={{ fontSize: 11 }}
+                      />
+                      <YAxis
+                        tickLine={false}
+                        axisLine={false}
+                        tick={{ fontSize: 11 }}
+                        tickFormatter={(v) => `₹${v / 1000}k`}
+                      />
+                      <Tooltip
+                        formatter={(value: number | string | Array<number | string>) => [
+                          `₹${Number(value).toLocaleString()}`,
+                          "Revenue",
+                        ]}
+                      />
+                      <Area
+                        type="monotone"
+                        dataKey="revenue"
+                        stroke="#D96C8B"
+                        strokeWidth={3}
+                        fillOpacity={1}
+                        fill="url(#colorRev)"
+                      />
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
@@ -475,13 +632,23 @@ function AdminDashboardPage() {
               {/* Category Sales Share Pie Chart */}
               <div className="p-4 sm:p-6 rounded-3xl glass-card border border-border space-y-4">
                 <div>
-                  <h3 className="font-display font-bold text-foreground text-base sm:text-lg">Category Sales Share</h3>
+                  <h3 className="font-display font-bold text-foreground text-base sm:text-lg">
+                    Category Sales Share
+                  </h3>
                   <p className="text-xs text-muted-foreground">Distribution by product line</p>
                 </div>
                 <div className="h-48 sm:h-56 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
-                      <Pie data={categoryPieData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={65} label>
+                      <Pie
+                        data={categoryPieData}
+                        dataKey="value"
+                        nameKey="name"
+                        cx="50%"
+                        cy="50%"
+                        outerRadius={65}
+                        label
+                      >
                         {categoryPieData.map((entry, index) => (
                           <Cell key={`cell-${index}`} fill={entry.color} />
                         ))}
@@ -492,9 +659,15 @@ function AdminDashboardPage() {
                 </div>
                 <div className="space-y-1 text-xs">
                   {categoryPieData.map((item) => (
-                    <div key={item.name} className="flex justify-between items-center text-muted-foreground">
+                    <div
+                      key={item.name}
+                      className="flex justify-between items-center text-muted-foreground"
+                    >
                       <span className="flex items-center gap-1.5">
-                        <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
+                        <span
+                          className="w-2.5 h-2.5 rounded-full shrink-0"
+                          style={{ backgroundColor: item.color }}
+                        />
                         <span className="truncate">{item.name}</span>
                       </span>
                       <strong className="text-foreground shrink-0">{item.value}%</strong>
@@ -507,7 +680,9 @@ function AdminDashboardPage() {
             {/* Top Products Bar Chart */}
             <div className="p-4 sm:p-6 rounded-3xl glass-card border border-border space-y-4">
               <div>
-                <h3 className="font-display font-bold text-foreground text-base sm:text-lg">Top Performing Crafts</h3>
+                <h3 className="font-display font-bold text-foreground text-base sm:text-lg">
+                  Top Performing Crafts
+                </h3>
                 <p className="text-xs text-muted-foreground">Highest volume items</p>
               </div>
               <div className="h-56 sm:h-64 w-full">
@@ -527,7 +702,9 @@ function AdminDashboardPage() {
           {/* TAB 3: Coupon Vouchers Management */}
           <TabsContent value="coupons" className="space-y-4">
             <div className="flex justify-between items-center">
-              <h2 className="text-lg sm:text-xl font-display font-bold text-foreground">Store Coupon Codes</h2>
+              <h2 className="text-lg sm:text-xl font-display font-bold text-foreground">
+                Store Coupon Codes
+              </h2>
               <Dialog open={isAddCouponOpen} onOpenChange={setIsAddCouponOpen}>
                 <DialogTrigger asChild>
                   <Button size="sm" className="gap-1.5 text-xs">
@@ -535,21 +712,41 @@ function AdminDashboardPage() {
                   </Button>
                 </DialogTrigger>
                 <DialogContent className="sm:max-w-md">
-                  <DialogHeader><DialogTitle>Create Discount Voucher</DialogTitle></DialogHeader>
+                  <DialogHeader>
+                    <DialogTitle>Create Discount Voucher</DialogTitle>
+                  </DialogHeader>
                   <form onSubmit={handleCreateCoupon} className="space-y-3 text-xs mt-2">
                     <div>
                       <label className="font-semibold block mb-1">Coupon Code</label>
-                      <Input value={couponCode} onChange={(e) => setCouponCode(e.target.value)} placeholder="e.g. FESTIVE25" required className="uppercase" />
+                      <Input
+                        value={couponCode}
+                        onChange={(e) => setCouponCode(e.target.value)}
+                        placeholder="e.g. FESTIVE25"
+                        required
+                        className="uppercase"
+                      />
                     </div>
                     <div>
                       <label className="font-semibold block mb-1">Discount Amount (Fixed ₹)</label>
-                      <Input type="number" value={couponVal} onChange={(e) => setCouponVal(e.target.value)} required />
+                      <Input
+                        type="number"
+                        value={couponVal}
+                        onChange={(e) => setCouponVal(e.target.value)}
+                        required
+                      />
                     </div>
                     <div>
                       <label className="font-semibold block mb-1">Min Spend Required (₹)</label>
-                      <Input type="number" value={couponMin} onChange={(e) => setCouponMin(e.target.value)} required />
+                      <Input
+                        type="number"
+                        value={couponMin}
+                        onChange={(e) => setCouponMin(e.target.value)}
+                        required
+                      />
                     </div>
-                    <Button type="submit" className="w-full">Save Coupon</Button>
+                    <Button type="submit" className="w-full">
+                      Save Coupon
+                    </Button>
                   </form>
                 </DialogContent>
               </Dialog>
@@ -557,18 +754,34 @@ function AdminDashboardPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               {coupons.map((c) => (
-                <div key={c.code} className="p-4 rounded-2xl bg-card border border-border space-y-2">
+                <div
+                  key={c.code}
+                  className="p-4 rounded-2xl bg-card border border-border space-y-2"
+                >
                   <div className="flex justify-between items-center">
                     <strong className="text-primary font-mono text-base">{c.code}</strong>
-                    <Badge variant={c.isActive ? "secondary" : "outline"} className={c.isActive ? "bg-emerald-500/10 text-emerald-600" : ""}>
+                    <Badge
+                      variant={c.isActive ? "secondary" : "outline"}
+                      className={c.isActive ? "bg-emerald-500/10 text-emerald-600" : ""}
+                    >
                       {c.isActive ? "Active" : "Disabled"}
                     </Badge>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    Discount: <strong className="text-foreground">{c.type === "percent" ? `${c.value}% OFF` : `₹${c.value} OFF`}</strong>
+                    Discount:{" "}
+                    <strong className="text-foreground">
+                      {c.type === "percent" ? `${c.value}% OFF` : `₹${c.value} OFF`}
+                    </strong>
                   </p>
-                  <p className="text-[11px] text-muted-foreground">Min Order: ₹{c.minSpend} • Used {c.usageCount} times</p>
-                  <Button variant="outline" size="sm" onClick={() => store.toggleCouponActive(c.code)} className="w-full text-xs h-8">
+                  <p className="text-[11px] text-muted-foreground">
+                    Min Order: ₹{c.minSpend} • Used {c.usageCount} times
+                  </p>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => store.toggleCouponActive(c.code)}
+                    className="w-full text-xs h-8"
+                  >
                     {c.isActive ? "Disable Voucher" : "Enable Voucher"}
                   </Button>
                 </div>
@@ -578,18 +791,31 @@ function AdminDashboardPage() {
 
           {/* TAB 4: Customer Orders & Fulfillment */}
           <TabsContent value="orders" className="space-y-4">
-            <h2 className="text-lg sm:text-xl font-display font-bold text-foreground">Order Fulfillment Center</h2>
+            <h2 className="text-lg sm:text-xl font-display font-bold text-foreground">
+              Order Fulfillment Center
+            </h2>
             <div className="space-y-4">
               {orders.map((ord) => (
-                <div key={ord.id} className="p-4 sm:p-5 rounded-2xl bg-card border border-border space-y-3 text-xs">
+                <div
+                  key={ord.id}
+                  className="p-4 sm:p-5 rounded-2xl bg-card border border-border space-y-3 text-xs"
+                >
                   <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-border/60 pb-3">
                     <div>
                       <strong className="text-foreground text-sm">{ord.id}</strong>
-                      <span className="text-muted-foreground block sm:inline sm:ml-2">Customer: {ord.customerName} ({ord.customerEmail})</span>
+                      <span className="text-muted-foreground block sm:inline sm:ml-2">
+                        Customer: {ord.customerName} ({ord.customerEmail})
+                      </span>
                     </div>
                     <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-2">
                       <span className="font-bold text-primary text-sm">₹{ord.total}</span>
-                      <Select value={ord.status} onValueChange={(val: any) => store.updateOrderStatus(ord.id, val)}>
+                      <Select
+                        value={ord.status}
+                        onValueChange={(
+                          val:
+                            "Placed" | "Crafting" | "Dispatched" | "Out for Delivery" | "Delivered",
+                        ) => store.updateOrderStatus(ord.id, val)}
+                      >
                         <SelectTrigger className="w-32 sm:w-36 h-8 text-xs font-semibold">
                           <SelectValue />
                         </SelectTrigger>
@@ -605,7 +831,8 @@ function AdminDashboardPage() {
                   </div>
 
                   <p className="text-muted-foreground">
-                    Address: {ord.shippingAddress.street}, {ord.shippingAddress.city} - {ord.shippingAddress.pincode}
+                    Address: {ord.shippingAddress.street}, {ord.shippingAddress.city} -{" "}
+                    {ord.shippingAddress.pincode}
                   </p>
                 </div>
               ))}
@@ -631,18 +858,29 @@ function AdminDashboardPage() {
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="font-semibold block mb-1">Price (₹)</label>
-                  <Input type="number" value={editPrice} onChange={(e) => setEditPrice(e.target.value)} required />
+                  <Input
+                    type="number"
+                    value={editPrice}
+                    onChange={(e) => setEditPrice(e.target.value)}
+                    required
+                  />
                 </div>
                 <div>
                   <label className="font-semibold block mb-1">Original Price (₹)</label>
-                  <Input type="number" value={editOriginalPrice} onChange={(e) => setEditOriginalPrice(e.target.value)} />
+                  <Input
+                    type="number"
+                    value={editOriginalPrice}
+                    onChange={(e) => setEditOriginalPrice(e.target.value)}
+                  />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="font-semibold block mb-1">Category</label>
                   <Select value={editCategory} onValueChange={setEditCategory}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="Bridal Bouquets">Bridal Bouquets</SelectItem>
                       <SelectItem value="Hair Accessories">Hair Accessories</SelectItem>
@@ -655,12 +893,21 @@ function AdminDashboardPage() {
                 </div>
                 <div>
                   <label className="font-semibold block mb-1">Stock Count</label>
-                  <Input type="number" value={editStock} onChange={(e) => setEditStock(e.target.value)} required />
+                  <Input
+                    type="number"
+                    value={editStock}
+                    onChange={(e) => setEditStock(e.target.value)}
+                    required
+                  />
                 </div>
               </div>
               <div>
                 <label className="font-semibold block mb-1">Badge Tag</label>
-                <Input value={editBadge} onChange={(e) => setEditBadge(e.target.value)} placeholder="e.g. Best Seller, New Arrival, Limited" />
+                <Input
+                  value={editBadge}
+                  onChange={(e) => setEditBadge(e.target.value)}
+                  placeholder="e.g. Best Seller, New Arrival, Limited"
+                />
               </div>
               <div>
                 <label className="font-semibold block mb-1">Main Image URL</label>
@@ -668,11 +915,21 @@ function AdminDashboardPage() {
               </div>
               <div>
                 <label className="font-semibold block mb-1">Product Description</label>
-                <Textarea value={editDesc} onChange={(e) => setEditDesc(e.target.value)} rows={3} required />
+                <Textarea
+                  value={editDesc}
+                  onChange={(e) => setEditDesc(e.target.value)}
+                  rows={3}
+                  required
+                />
               </div>
 
               <div className="flex gap-2 pt-2">
-                <Button type="button" variant="outline" onClick={() => setEditingProduct(null)} className="w-1/2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setEditingProduct(null)}
+                  className="w-1/2"
+                >
                   Cancel
                 </Button>
                 <Button type="submit" className="w-1/2 font-bold shadow-boutique">
@@ -692,12 +949,22 @@ function AdminDashboardPage() {
               <DialogTitle>Restock Inventory: {restockProduct.name}</DialogTitle>
             </DialogHeader>
             <form onSubmit={handleRestockSubmit} className="space-y-4 mt-2 text-xs">
-              <p className="text-muted-foreground">Current Stock: <strong>{restockProduct.stockCount}</strong> units</p>
+              <p className="text-muted-foreground">
+                Current Stock: <strong>{restockProduct.stockCount}</strong> units
+              </p>
               <div>
                 <label className="font-semibold block mb-1">Add Stock Count (+ units)</label>
-                <Input type="number" value={restockQty} onChange={(e) => setRestockQty(e.target.value)} required min={1} />
+                <Input
+                  type="number"
+                  value={restockQty}
+                  onChange={(e) => setRestockQty(e.target.value)}
+                  required
+                  min={1}
+                />
               </div>
-              <Button type="submit" className="w-full font-bold">Update Inventory</Button>
+              <Button type="submit" className="w-full font-bold">
+                Update Inventory
+              </Button>
             </form>
           </DialogContent>
         </Dialog>

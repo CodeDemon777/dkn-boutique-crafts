@@ -56,10 +56,42 @@ const categories = [
 ];
 
 const featured = [
-  { id: "prod-1", name: "Blush Rose Satin Bouquet", price: 1899, was: 2299, badge: "Best Seller", img: heroBouquet, category: "Bridal Bouquets" },
-  { id: "prod-2", name: "Peach Ribbon Hair Band", price: 549, was: 699, badge: "New Arrival", img: catHairband, category: "Hair Accessories" },
-  { id: "prod-3", name: "Ivory & Gold Bridal Posy", price: 3499, was: null as number | null, badge: "Limited", img: catBridal, category: "Bridal Bouquets" },
-  { id: "prod-4", name: "Cocoa Bloom Chocolate Bouquet", price: 1299, was: 1499, badge: "Trending", img: catChocolate, category: "Chocolate Bouquets" },
+  {
+    id: "prod-1",
+    name: "Blush Rose Satin Bouquet",
+    price: 1899,
+    was: 2299,
+    badge: "Best Seller",
+    img: heroBouquet,
+    category: "Bridal Bouquets",
+  },
+  {
+    id: "prod-2",
+    name: "Peach Ribbon Hair Band",
+    price: 549,
+    was: 699,
+    badge: "New Arrival",
+    img: catHairband,
+    category: "Hair Accessories",
+  },
+  {
+    id: "prod-3",
+    name: "Ivory & Gold Bridal Posy",
+    price: 3499,
+    was: null as number | null,
+    badge: "Limited",
+    img: catBridal,
+    category: "Bridal Bouquets",
+  },
+  {
+    id: "prod-4",
+    name: "Cocoa Bloom Chocolate Bouquet",
+    price: 1299,
+    was: 1499,
+    badge: "Trending",
+    img: catChocolate,
+    category: "Chocolate Bouquets",
+  },
 ];
 
 const collections = [
@@ -127,21 +159,33 @@ function Hero() {
           </span>
 
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
-            Handcrafted by <span className="text-primary tracking-wider uppercase font-sans font-extrabold">DKN</span>, wrapped in petals.
+            Handcrafted by{" "}
+            <span className="text-primary tracking-wider uppercase font-sans font-extrabold">
+              DKN
+            </span>
+            , wrapped in petals.
           </h1>
 
           <p className="max-w-lg text-sm sm:text-base text-muted-foreground leading-relaxed">
-            DKN satin ribbon florals, bridal posies, chocolate bouquets, and personalized gifts — crafted by hand in small, thoughtful batches.
+            DKN satin ribbon florals, bridal posies, chocolate bouquets, and personalized gifts —
+            crafted by hand in small, thoughtful batches.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link to="/shop">
-              <Button size="lg" className="rounded-full px-6 text-xs font-semibold shadow-boutique gap-2">
+              <Button
+                size="lg"
+                className="rounded-full px-6 text-xs font-semibold shadow-boutique gap-2"
+              >
                 Explore Catalog <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
             <Link to="/account">
-              <Button size="lg" variant="outline" className="rounded-full px-6 text-xs font-semibold border-primary/30 gap-2">
+              <Button
+                size="lg"
+                variant="outline"
+                className="rounded-full px-6 text-xs font-semibold border-primary/30 gap-2"
+              >
                 <Gift className="h-4 w-4 text-primary" /> Request Custom Gift
               </Button>
             </Link>
@@ -149,17 +193,24 @@ function Hero() {
 
           <dl className="grid grid-cols-3 gap-4 border-t border-border pt-6 max-w-md">
             <div>
-              <dt className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">Clients</dt>
+              <dt className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">
+                Clients
+              </dt>
               <dd className="mt-0.5 font-display text-xl font-bold text-foreground">12k+</dd>
             </div>
             <div>
-              <dt className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">Crafts</dt>
+              <dt className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">
+                Crafts
+              </dt>
               <dd className="mt-0.5 font-display text-xl font-bold text-foreground">450+</dd>
             </div>
             <div>
-              <dt className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">Rating</dt>
+              <dt className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">
+                Rating
+              </dt>
               <dd className="mt-0.5 flex items-center gap-1 font-display text-xl font-bold text-foreground">
-                4.9<Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+                4.9
+                <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
               </dd>
             </div>
           </dl>
@@ -176,8 +227,12 @@ function Hero() {
               <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/30 to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl bg-white/90 p-3.5 backdrop-blur shadow-sm">
                 <div>
-                  <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-semibold">DKN Bestseller Bouquet</p>
-                  <p className="font-display text-base font-bold text-slate-900 leading-tight">Blush Rose Satin Bouquet</p>
+                  <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-semibold">
+                    DKN Bestseller Bouquet
+                  </p>
+                  <p className="font-display text-base font-bold text-slate-900 leading-tight">
+                    Blush Rose Satin Bouquet
+                  </p>
                 </div>
                 <span className="rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
                   ₹1,899
@@ -203,17 +258,30 @@ function Marquee() {
   return (
     <div className="overflow-hidden border-y border-border bg-card py-2.5">
       <div className="flex animate-marquee whitespace-nowrap">
-        {Array.from({ length: 4 }).flatMap(() => items).map((item, i) => (
-          <span key={i} className="mx-6 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-            <Sparkles className="h-3 w-3 text-primary shrink-0" /> {item}
-          </span>
-        ))}
+        {Array.from({ length: 4 })
+          .flatMap(() => items)
+          .map((item, i) => (
+            <span
+              key={i}
+              className="mx-6 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground"
+            >
+              <Sparkles className="h-3 w-3 text-primary shrink-0" /> {item}
+            </span>
+          ))}
       </div>
     </div>
   );
 }
 
-function SectionHeading({ eyebrow, title, desc }: { eyebrow: string; title: React.ReactNode; desc?: string }) {
+function SectionHeading({
+  eyebrow,
+  title,
+  desc,
+}: {
+  eyebrow: string;
+  title: React.ReactNode;
+  desc?: string;
+}) {
   return (
     <div className="mx-auto max-w-2xl text-center space-y-1.5">
       <span className="text-[11px] font-semibold uppercase tracking-widest text-primary">
@@ -230,7 +298,11 @@ function Categories() {
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <SectionHeading
         eyebrow="DKN Categories"
-        title={<>Handcrafted <em className="italic text-primary font-serif">edits</em></>}
+        title={
+          <>
+            Handcrafted <em className="italic text-primary font-serif">edits</em>
+          </>
+        }
         desc="From bridal posies to hair ribbons and chocolate bouquets."
       />
 
@@ -250,7 +322,9 @@ function Categories() {
               />
             </div>
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-3 text-left">
-              <p className="text-[9px] uppercase tracking-widest text-white/80 font-medium">{c.tag}</p>
+              <p className="text-[9px] uppercase tracking-widest text-white/80 font-medium">
+                {c.tag}
+              </p>
               <p className="font-display text-sm font-bold text-white leading-tight">{c.name}</p>
             </div>
           </Link>
@@ -275,7 +349,10 @@ function Featured() {
               Loved by our <em className="italic text-primary font-serif font-bold">community</em>
             </h2>
           </div>
-          <Link to="/shop" className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline">
+          <Link
+            to="/shop"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+          >
             View All Catalog & Filter <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -283,7 +360,7 @@ function Featured() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {featured.map((p) => {
             const isWishlisted = wishlist.includes(p.id);
-            const pStore = products.find(prod => prod.id === p.id) || products[0];
+            const pStore = products.find((prod) => prod.id === p.id) || products[0];
 
             return (
               <article
@@ -306,10 +383,14 @@ function Featured() {
                       toast(isWishlisted ? "Removed from wishlist" : "Added to wishlist");
                     }}
                     className={`absolute right-2.5 top-2.5 grid h-8 w-8 place-items-center rounded-full bg-white/90 transition-colors shadow-xs ${
-                      isWishlisted ? "text-primary fill-primary" : "text-foreground/70 hover:text-primary"
+                      isWishlisted
+                        ? "text-primary fill-primary"
+                        : "text-foreground/70 hover:text-primary"
                     }`}
                   >
-                    <Heart className={`h-3.5 w-3.5 ${isWishlisted ? "fill-primary text-primary" : ""}`} />
+                    <Heart
+                      className={`h-3.5 w-3.5 ${isWishlisted ? "fill-primary text-primary" : ""}`}
+                    />
                   </button>
                 </div>
 
@@ -319,16 +400,26 @@ function Featured() {
                       <Star className="h-3 w-3 fill-amber-400" />
                       <span className="font-medium text-foreground">4.9</span>
                     </div>
-                    <Link to="/product/$productId" params={{ productId: p.id }} className="hover:text-primary transition-colors">
-                      <h3 className="font-semibold text-foreground text-sm line-clamp-1">{p.name}</h3>
+                    <Link
+                      to="/product/$productId"
+                      params={{ productId: p.id }}
+                      className="hover:text-primary transition-colors"
+                    >
+                      <h3 className="font-semibold text-foreground text-sm line-clamp-1">
+                        {p.name}
+                      </h3>
                     </Link>
                   </div>
 
                   <div className="flex items-center justify-between pt-2 border-t border-border/50">
                     <div className="flex items-baseline gap-1.5">
-                      <span className="font-bold text-foreground text-base">₹{p.price.toLocaleString()}</span>
+                      <span className="font-bold text-foreground text-base">
+                        ₹{p.price.toLocaleString()}
+                      </span>
                       {p.was && (
-                        <span className="text-xs text-muted-foreground line-through">₹{p.was.toLocaleString()}</span>
+                        <span className="text-xs text-muted-foreground line-through">
+                          ₹{p.was.toLocaleString()}
+                        </span>
                       )}
                     </div>
                     <Button
@@ -357,7 +448,12 @@ function Collections() {
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <SectionHeading
         eyebrow="Occasions"
-        title={<>A collection for every <em className="italic text-primary font-serif font-bold">moment</em></>}
+        title={
+          <>
+            A collection for every{" "}
+            <em className="italic text-primary font-serif font-bold">moment</em>
+          </>
+        }
         desc="Weddings, birthdays, anniversaries — ready to gift."
       />
       <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
@@ -401,11 +497,16 @@ function Story() {
             Florals that stay <em className="italic text-primary font-serif">forever</em>.
           </h2>
           <p className="text-muted-foreground leading-relaxed text-xs sm:text-sm">
-            At DKN, we create everlasting keepsakes. By folding satin ribbons, stringing faux pearls, and embedding real botanicals in epoxy resin, we craft milestones that never wilt.
+            At DKN, we create everlasting keepsakes. By folding satin ribbons, stringing faux
+            pearls, and embedding real botanicals in epoxy resin, we craft milestones that never
+            wilt.
           </p>
           <div className="pt-2">
             <Link to="/shop">
-              <Button size="default" className="rounded-full shadow-boutique gap-2 text-xs font-bold px-5">
+              <Button
+                size="default"
+                className="rounded-full shadow-boutique gap-2 text-xs font-bold px-5"
+              >
                 Explore All Crafts <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
@@ -443,12 +544,21 @@ function Testimonials() {
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <SectionHeading
         eyebrow="DKN Client Reviews"
-        title={<>Kind words from <em className="italic text-primary font-serif">happy clients</em></>}
+        title={
+          <>
+            Kind words from <em className="italic text-primary font-serif">happy clients</em>
+          </>
+        }
       />
       <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
         {testimonials.map((t) => (
-          <figure key={t.name} className="flex flex-col justify-between rounded-2xl bg-card p-5 border border-border shadow-xs">
-            <blockquote className="text-xs sm:text-sm leading-relaxed text-foreground/80">"{t.quote}"</blockquote>
+          <figure
+            key={t.name}
+            className="flex flex-col justify-between rounded-2xl bg-card p-5 border border-border shadow-xs"
+          >
+            <blockquote className="text-xs sm:text-sm leading-relaxed text-foreground/80">
+              "{t.quote}"
+            </blockquote>
             <figcaption className="mt-4 flex items-center gap-3 border-t border-border pt-3 text-xs">
               <div className="grid h-7 w-7 place-items-center rounded-full bg-primary/10 font-bold text-primary text-xs">
                 {t.name[0]}
@@ -469,9 +579,15 @@ function Newsletter() {
   return (
     <section className="bg-blush/60 py-12 border-t border-border">
       <div className="mx-auto max-w-2xl px-4 text-center space-y-3">
-        <span className="text-[11px] font-semibold uppercase tracking-widest text-primary">DKN Boutique Club</span>
-        <h2 className="font-display text-2xl sm:text-3xl font-bold">Get 10% off your first DKN order</h2>
-        <p className="text-xs text-muted-foreground">Use code <strong className="text-primary font-bold">BLOOM10</strong> at checkout!</p>
+        <span className="text-[11px] font-semibold uppercase tracking-widest text-primary">
+          DKN Boutique Club
+        </span>
+        <h2 className="font-display text-2xl sm:text-3xl font-bold">
+          Get 10% off your first DKN order
+        </h2>
+        <p className="text-xs text-muted-foreground">
+          Use code <strong className="text-primary font-bold">BLOOM10</strong> at checkout!
+        </p>
         <div>
           <Link to="/shop">
             <Button size="sm" className="rounded-full shadow-boutique font-bold text-xs px-5 h-9">

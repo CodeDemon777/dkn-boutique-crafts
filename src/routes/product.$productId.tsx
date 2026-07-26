@@ -15,23 +15,32 @@ import {
   Share2,
   X,
   Ribbon,
-  PackageCheck
+  PackageCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/product/$productId")({
   head: ({ params }) => ({
     meta: [
       { title: `Boutique Product Detail — Bloom & Bow` },
-      { name: "description", content: "Handcrafted boutique bouquets, hair accessories and custom gift packages." }
-    ]
+      {
+        name: "description",
+        content: "Handcrafted boutique bouquets, hair accessories and custom gift packages.",
+      },
+    ],
   }),
-  component: ProductDetailPage
+  component: ProductDetailPage,
 });
 
 function ProductDetailPage() {
@@ -50,11 +59,9 @@ function ProductDetailPage() {
 
   // Swatches & Customization
   const [selectedColor, setSelectedColor] = useState(
-    product.options.colors?.[0] || product.color[0] || "Default"
+    product.options.colors?.[0] || product.color[0] || "Default",
   );
-  const [selectedSize, setSelectedSize] = useState(
-    product.options.sizes?.[0] || "Standard"
-  );
+  const [selectedSize, setSelectedSize] = useState(product.options.sizes?.[0] || "Standard");
   const [personalizationMessage, setPersonalizationMessage] = useState("");
   const [quantity, setQuantity] = useState(1);
 
@@ -82,10 +89,10 @@ function ProductDetailPage() {
       quantity,
       selectedColor,
       selectedSize,
-      personalization: personalizationMessage
+      personalization: personalizationMessage,
     });
     toast.success(`Added ${quantity}x ${product.name} to cart!`, {
-      description: `Color: ${selectedColor} • Variant: ${selectedSize}`
+      description: `Color: ${selectedColor} • Variant: ${selectedSize}`,
     });
   };
 
@@ -107,7 +114,7 @@ function ProductDetailPage() {
       rating: newRating,
       title: newTitle,
       comment: newComment,
-      verified: true
+      verified: true,
     });
 
     toast.success("Thank you for your review!");
@@ -118,7 +125,11 @@ function ProductDetailPage() {
   };
 
   const relatedProducts = products
-    .filter((p) => p.id !== product.id && (p.category === product.category || p.collection === product.collection))
+    .filter(
+      (p) =>
+        p.id !== product.id &&
+        (p.category === product.category || p.collection === product.collection),
+    )
     .slice(0, 4);
 
   return (
@@ -126,9 +137,13 @@ function ProductDetailPage() {
       {/* Breadcrumb */}
       <div className="border-b border-border py-3 px-4 bg-card/60">
         <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-muted-foreground">
-          <Link to="/" className="hover:text-foreground transition-colors">Home</Link>
+          <Link to="/" className="hover:text-foreground transition-colors">
+            Home
+          </Link>
           <span>/</span>
-          <Link to="/shop" className="hover:text-foreground transition-colors">Shop</Link>
+          <Link to="/shop" className="hover:text-foreground transition-colors">
+            Shop
+          </Link>
           <span>/</span>
           <span className="text-foreground font-medium truncate">{product.name}</span>
         </div>
@@ -183,7 +198,9 @@ function ProductDetailPage() {
                   key={idx}
                   onClick={() => setSelectedImage(img)}
                   className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 transition-all shrink-0 ${
-                    selectedImage === img ? "border-primary ring-2 ring-primary/20" : "border-border opacity-70 hover:opacity-100"
+                    selectedImage === img
+                      ? "border-primary ring-2 ring-primary/20"
+                      : "border-border opacity-70 hover:opacity-100"
                   }`}
                 >
                   <img src={img} alt="" className="w-full h-full object-cover" />
@@ -196,13 +213,18 @@ function ProductDetailPage() {
           <div className="space-y-6">
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
-                <Badge variant="outline" className="text-xs font-normal border-primary/30 text-primary">
+                <Badge
+                  variant="outline"
+                  className="text-xs font-normal border-primary/30 text-primary"
+                >
                   {product.category} • {product.collection}
                 </Badge>
                 <div className="flex items-center text-amber-500 font-semibold text-xs sm:text-sm">
                   <Star className="h-4 w-4 fill-amber-400 text-amber-400 mr-1" />
                   <span>{product.rating}</span>
-                  <span className="text-muted-foreground font-normal ml-1">({prodReviews.length} reviews)</span>
+                  <span className="text-muted-foreground font-normal ml-1">
+                    ({prodReviews.length} reviews)
+                  </span>
                 </div>
               </div>
 
@@ -219,21 +241,32 @@ function ProductDetailPage() {
             <div className="p-4 rounded-xl bg-card border border-border/80 flex items-center justify-between">
               <div>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-2xl sm:text-3xl font-bold text-foreground">₹{product.price}</span>
+                  <span className="text-2xl sm:text-3xl font-bold text-foreground">
+                    ₹{product.price}
+                  </span>
                   {product.originalPrice && (
-                    <span className="text-sm text-muted-foreground line-through">₹{product.originalPrice}</span>
+                    <span className="text-sm text-muted-foreground line-through">
+                      ₹{product.originalPrice}
+                    </span>
                   )}
                 </div>
-                <p className="text-[11px] text-muted-foreground mt-0.5">Taxes included • Free Boutique Packaging</p>
+                <p className="text-[11px] text-muted-foreground mt-0.5">
+                  Taxes included • Free Boutique Packaging
+                </p>
               </div>
 
               <div>
                 {product.stockCount > 0 ? (
-                  <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 px-2.5 py-0.5 text-xs">
+                  <Badge
+                    variant="outline"
+                    className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 px-2.5 py-0.5 text-xs"
+                  >
                     In Stock ({product.stockCount} left)
                   </Badge>
                 ) : (
-                  <Badge variant="destructive" className="px-2.5 py-0.5 text-xs">Out of Stock</Badge>
+                  <Badge variant="destructive" className="px-2.5 py-0.5 text-xs">
+                    Out of Stock
+                  </Badge>
                 )}
               </div>
             </div>
@@ -338,7 +371,9 @@ function ProductDetailPage() {
                 <button
                   onClick={() => store.toggleWishlist(product.id)}
                   className={`w-11 h-11 rounded-xl border border-border flex items-center justify-center transition-colors shrink-0 ${
-                    isWishlisted ? "bg-primary/10 text-primary border-primary" : "bg-background hover:bg-muted text-muted-foreground"
+                    isWishlisted
+                      ? "bg-primary/10 text-primary border-primary"
+                      : "bg-background hover:bg-muted text-muted-foreground"
                   }`}
                 >
                   <Heart className={`h-4 w-4 ${isWishlisted ? "fill-primary" : ""}`} />
@@ -358,7 +393,9 @@ function ProductDetailPage() {
 
         {/* Product Craft Features */}
         <div className="bg-card p-5 sm:p-6 rounded-2xl border border-border space-y-3">
-          <h2 className="text-base sm:text-lg font-display font-bold text-foreground">Craftsmanship & Features</h2>
+          <h2 className="text-base sm:text-lg font-display font-bold text-foreground">
+            Craftsmanship & Features
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
             {product.features.map((feat, idx) => (
               <div key={idx} className="flex items-center gap-2 text-muted-foreground">
@@ -399,7 +436,9 @@ function ProductDetailPage() {
                           onClick={() => setNewRating(star)}
                           className="p-1 hover:scale-110 transition-transform"
                         >
-                          <Star className={`h-5 w-5 ${star <= newRating ? "fill-amber-400" : "text-muted"}`} />
+                          <Star
+                            className={`h-5 w-5 ${star <= newRating ? "fill-amber-400" : "text-muted"}`}
+                          />
                         </button>
                       ))}
                     </div>
@@ -426,7 +465,9 @@ function ProductDetailPage() {
                   </div>
 
                   <div>
-                    <label className="font-medium text-foreground block mb-1">Detailed Comment</label>
+                    <label className="font-medium text-foreground block mb-1">
+                      Detailed Comment
+                    </label>
                     <Textarea
                       placeholder="Share details about the ribbon craftsmanship, color accuracy, packaging, or recipient reaction..."
                       value={newComment}
@@ -451,7 +492,10 @@ function ProductDetailPage() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {prodReviews.map((rev) => (
-                <div key={rev.id} className="p-4 rounded-2xl bg-card border border-border space-y-1.5 text-xs">
+                <div
+                  key={rev.id}
+                  className="p-4 rounded-2xl bg-card border border-border space-y-1.5 text-xs"
+                >
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-foreground">{rev.author}</span>
                     <span className="text-[10px] text-muted-foreground">{rev.date}</span>
@@ -459,7 +503,10 @@ function ProductDetailPage() {
 
                   <div className="flex items-center text-amber-400">
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} className={`h-3 w-3 ${i < rev.rating ? "fill-amber-400 text-amber-400" : "text-muted"}`} />
+                      <Star
+                        key={i}
+                        className={`h-3 w-3 ${i < rev.rating ? "fill-amber-400 text-amber-400" : "text-muted"}`}
+                      />
                     ))}
                   </div>
 
@@ -484,10 +531,16 @@ function ProductDetailPage() {
                   className="group bg-card rounded-2xl border border-border p-3 hover:shadow-soft transition-all"
                 >
                   <div className="aspect-square rounded-xl overflow-hidden bg-muted mb-2">
-                    <img src={rel.images[0]} alt={rel.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                    <img
+                      src={rel.images[0]}
+                      alt={rel.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                    />
                   </div>
                   <span className="text-[10px] text-muted-foreground">{rel.category}</span>
-                  <h3 className="font-semibold text-foreground text-xs line-clamp-1 group-hover:text-primary">{rel.name}</h3>
+                  <h3 className="font-semibold text-foreground text-xs line-clamp-1 group-hover:text-primary">
+                    {rel.name}
+                  </h3>
                   <p className="font-bold text-foreground text-xs mt-0.5">₹{rel.price}</p>
                 </Link>
               ))}
@@ -500,7 +553,11 @@ function ProductDetailPage() {
       <Dialog open={isLightboxOpen} onOpenChange={setIsLightboxOpen}>
         <DialogContent className="max-w-4xl p-0 overflow-hidden bg-black/90 border-none">
           <div className="relative aspect-square max-h-[80vh] flex items-center justify-center">
-            <img src={selectedImage || product.images[0]} alt="" className="max-w-full max-h-full object-contain" />
+            <img
+              src={selectedImage || product.images[0]}
+              alt=""
+              className="max-w-full max-h-full object-contain"
+            />
           </div>
         </DialogContent>
       </Dialog>
