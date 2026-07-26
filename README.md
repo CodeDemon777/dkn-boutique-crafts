@@ -1,29 +1,33 @@
-# Welcome to your Lovable project
+# DKN — Handmade Boutique Crafts, Bouquets & Gifts 🌸
 
-This project was built with [Lovable](https://lovable.dev).
+A full-stack e-commerce web application built for **DKN** luxury handmade crafts, satin ribbon bouquets, organza hair accessories, Ferrero Rocher chocolate florals, and personalized gift hampers.
 
-## Build with Lovable
+## Features
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+- **Full-Stack Architecture**: Powered by React 19, TanStack Router, TanStack Start, and Tailwind CSS.
+- **Glassmorphism UI**: High-depth frosted glass design system with responsive layouts across mobile, tablet, and desktop.
+- **Dual Portal Authorization**:
+  - **Customer Portal**: Order history, order tracking, address book, wishlist, and custom quote requests.
+  - **Admin Control Panel**: Real-time sales analytics, inventory management, product creation/editing, and order status workflow updates.
+- **Dynamic Header & Navigation**:
+  - Logo & Brand Name side-by-side (`DKN Boutique Crafts`).
+  - Centered primary navigation links (**Home**, **Shop**, **Orders**).
+  - Admin Panel link dynamically hidden until authenticated as an Administrator.
+  - Dynamic **Login / Sign Up** button that switches to **Logout** upon authentication.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Quick Start (Local Development)
 
-## Development
+```bash
+# Install dependencies
+npm install
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+# Start local dev server
 npm run dev
+
+# Production Build
+npm run build
 ```
 
-## Built with
+## Production Deployment
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+This project builds with Vite and Nitro for instant deployment to Cloudflare Pages, Vercel, Netlify, or Node.js SSR environments.
