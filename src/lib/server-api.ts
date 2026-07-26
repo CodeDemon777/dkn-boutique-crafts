@@ -19,9 +19,15 @@ export const getOrdersServerFn = createServerFn().handler(async () => {
   return store.getOrders();
 });
 
+interface AuthPayload {
+  email: string;
+  password?: string;
+  name?: string;
+}
+
 export const authenticateUserServerFn = createServerFn()
-  .validator((data: { email: string; password?: string; name?: string }) => data)
-  .handler(async ({ data }) => {
+  .validator((data: AuthPayload) => data)
+  .handler(async ({ data }: { data: AuthPayload }) => {
     const isAdmin = data.email?.toLowerCase().includes("admin") || data.password === "admin123";
     const role: "customer" | "admin" = isAdmin ? "admin" : "customer";
     const userProfile = {
